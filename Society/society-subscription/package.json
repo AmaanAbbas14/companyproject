@@ -1,0 +1,7 @@
+{
+  "name": "society-subscription",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix backend test && npm --prefix frontend run build"
+  }
+}
