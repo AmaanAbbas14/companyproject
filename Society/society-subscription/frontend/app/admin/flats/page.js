@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Select from "../../../components/ui/Select";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 import { FLAT_TYPE_OPTIONS } from "../../../constants/flatTypes";
@@ -137,12 +142,15 @@ export default function AdminFlats() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Flats</h1>
+      <p className="mt-2 text-sm text-neutral-600">
+        Manage flat assignments, resident linking, and new resident creation from one place.
+      </p>
 
-      <button
-        className="mt-6 bg-blue-600 text-white rounded px-4 py-2"
+      <Button
+        className="mt-6"
         onClick={() => {
           setForm(emptyForm);
           setError("");
@@ -150,36 +158,36 @@ export default function AdminFlats() {
         }}
       >
         Add Flat
-      </button>
+      </Button>
 
       {showModal ? (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded p-4 w-full max-w-xl">
-            <h2 className="text-lg font-semibold mb-3">{form.id ? "Edit Flat" : "Add Flat"}</h2>
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-xl rounded-[1.5rem] border border-white/60 bg-white p-5 shadow-2xl">
+            <h2 className="mb-3 text-lg font-semibold">{form.id ? "Edit Flat" : "Add Flat"}</h2>
             <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
-              <input className="border rounded px-3 py-2" name="flat_number" placeholder="Flat Number" value={form.flat_number} onChange={onChange} />
-              <select className="border rounded px-3 py-2" name="flat_type" value={form.flat_type} onChange={onChange}>
+              <Input name="flat_number" placeholder="Flat Number" value={form.flat_number} onChange={onChange} />
+              <Select name="flat_type" value={form.flat_type} onChange={onChange}>
                 <option value="">Select Flat Type</option>
                 {FLAT_TYPE_OPTIONS.map((option) => (
                   <option key={option} value={option}>{option}</option>
                 ))}
-              </select>
-              <select className="border rounded px-3 py-2" name="user_id" value={form.user_id || ""} onChange={onChange}>
+              </Select>
+              <Select name="user_id" value={form.user_id || ""} onChange={onChange}>
                 <option value="">Assign Resident (optional)</option>
                 {residents
                   .filter((r) => !r.flat_id || String(r.flat_id) === String(form.id))
                   .map((r) => (
                     <option key={r.id} value={r.id}>{r.name} ({r.email})</option>
                   ))}
-              </select>
+              </Select>
               <p className="sm:col-span-2 text-xs text-neutral-500">
                 You can add the flat first and assign a resident later. Duplicate flat numbers are blocked.
               </p>
               <div className="sm:col-span-2 flex gap-2 justify-end">
-                <button type="button" className="border rounded px-4 py-2" onClick={() => { setShowModal(false); setForm(emptyForm); }}>Cancel</button>
-                <button className="bg-blue-600 text-white rounded px-4 py-2" disabled={loading}>
+                <Button type="button" variant="outline" onClick={() => { setShowModal(false); setForm(emptyForm); }}>Cancel</Button>
+                <Button disabled={loading}>
                   {form.id ? "Update Flat" : "Add Flat"}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -187,28 +195,32 @@ export default function AdminFlats() {
       ) : null}
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
-      <div className="mt-8 flex items-center gap-3">
-        <input className="border rounded px-3 py-2" placeholder="Search flat or owner" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} />
-        <select className="border rounded px-3 py-2" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Input className="w-full sm:max-w-xs" placeholder="Search flat or owner" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} />
+        <Select className="w-full sm:max-w-xs" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
           <option value="flat_number">Sort by Flat</option>
           <option value="owner_name">Sort by Owner</option>
-        </select>
+        </Select>
       </div>
 
-      <div className="mt-4 border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+      <Card className="mt-4">
+        <CardHeader>
+          <CardTitle>Flat Directory</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <THead>
             <tr>
-              <th className="text-left p-2">Flat</th>
-              <th className="text-left p-2">Owner</th>
-              <th className="text-left p-2">Email</th>
-              <th className="text-left p-2">Phone</th>
-              <th className="text-left p-2">Type</th>
-              <th className="text-left p-2">Assigned Resident</th>
-              <th className="text-left p-2">Actions</th>
+              <TH>Flat</TH>
+              <TH>Owner</TH>
+              <TH>Email</TH>
+              <TH>Phone</TH>
+              <TH>Type</TH>
+              <TH>Assigned Resident</TH>
+              <TH>Actions</TH>
             </tr>
-          </thead>
-          <tbody>
+            </THead>
+            <TBody>
             {flats
               .filter((f) => {
                 const q = query.toLowerCase();
@@ -221,44 +233,49 @@ export default function AdminFlats() {
               })
               .slice((page - 1) * pageSize, page * pageSize)
               .map((f) => (
-              <tr key={f.id} className="border-t">
-                <td className="p-2">{f.flat_number}</td>
-                <td className="p-2">{f.owner_name || f.user_name || "-"}</td>
-                <td className="p-2">{f.email || f.user_email || "-"}</td>
-                <td className="p-2">{f.phone || "-"}</td>
-                <td className="p-2">{f.flat_type}</td>
-                <td className="p-2">{f.user_name || "-"}</td>
-                <td className="p-2 space-x-2">
+              <TR key={f.id}>
+                <TD>{f.flat_number}</TD>
+                <TD>{f.owner_name || f.user_name || "-"}</TD>
+                <TD>{f.email || f.user_email || "-"}</TD>
+                <TD>{f.phone || "-"}</TD>
+                <TD>{f.flat_type}</TD>
+                <TD>{f.user_name || "-"}</TD>
+                <TD className="space-x-3">
                   <button className="text-blue-700" onClick={() => onEdit(f)}>Edit</button>
                   <button className="text-red-600" onClick={() => onDelete(f.id)}>Deactivate</button>
-                </td>
-              </tr>
+                </TD>
+              </TR>
             ))}
             {flats.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="6">No flats found</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={7}>No flats found</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+            </TBody>
+          </Table>
+        </CardContent>
+      </Card>
 
       <div className="mt-3 flex gap-2">
-        <button className="border rounded px-3 py-1" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</button>
-        <button className="border rounded px-3 py-1" disabled={page * pageSize >= flats.length} onClick={() => setPage(page + 1)}>Next</button>
+        <Button size="sm" variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</Button>
+        <Button size="sm" variant="outline" disabled={page * pageSize >= flats.length} onClick={() => setPage(page + 1)}>Next</Button>
       </div>
 
-      <div className="mt-10 border rounded p-4">
-        <h2 className="text-lg font-semibold">Create Resident User</h2>
+      <Card className="mt-10">
+        <CardHeader>
+          <CardTitle>Create Resident User</CardTitle>
+        </CardHeader>
+        <CardContent>
         <form onSubmit={createResident} className="mt-4 grid gap-3 sm:grid-cols-2">
-          <input className="border rounded px-3 py-2" name="name" placeholder="Name" value={residentForm.name} onChange={onResidentChange} />
-          <input className="border rounded px-3 py-2" name="email" placeholder="Email" value={residentForm.email} onChange={onResidentChange} />
-          <input className="border rounded px-3 py-2" name="phone" placeholder="Phone" value={residentForm.phone} onChange={onResidentChange} />
+          <Input name="name" placeholder="Name" value={residentForm.name} onChange={onResidentChange} />
+          <Input name="email" placeholder="Email" value={residentForm.email} onChange={onResidentChange} />
+          <Input name="phone" placeholder="Phone" value={residentForm.phone} onChange={onResidentChange} />
           <div className="sm:col-span-2 text-sm text-neutral-600">
             Default password: <span className="font-mono">{DEFAULT_RESIDENT_PASSWORD}</span>
           </div>
-          <button className="bg-emerald-600 text-white rounded px-4 py-2 sm:col-span-2">Create Resident</button>
+          <Button className="sm:col-span-2 sm:w-fit" variant="success">Create Resident</Button>
         </form>
         {residentMsg ? <p className="text-sm mt-2">{residentMsg}</p> : null}
-      </div>
+        </CardContent>
+      </Card>
     </main>
   );
 }

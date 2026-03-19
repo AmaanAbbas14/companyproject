@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Select from "../../../components/ui/Select";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
@@ -127,29 +131,29 @@ export default function AdminPaymentEntry() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Manual Payment Entry</h1>
+      <p className="mt-2 text-sm text-neutral-600">
+        Record offline payments against the selected month and generate missing bills when required.
+      </p>
 
-      <form onSubmit={onSubmit} className="mt-6 grid gap-3 sm:grid-cols-2">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Record Payment</CardTitle>
+        </CardHeader>
+        <CardContent>
+      <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
-          <input className="border rounded px-3 py-2" type="month" value={period} onChange={(e) => setPeriod(e.target.value)} />
-          <button type="button" className="border rounded px-4 py-2" onClick={loadPending} disabled={!month || !year}>
-            Refresh
-          </button>
-          <button
-            type="button"
-            className="bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-700"
-            onClick={generateBills}
-          >
-            Generate missing bills
-          </button>
+          <Input className="w-auto" type="month" value={period} onChange={(e) => setPeriod(e.target.value)} />
+          <Button type="button" variant="outline" onClick={loadPending} disabled={!month || !year}>Refresh</Button>
+          <Button type="button" variant="success" onClick={generateBills}>Generate missing bills</Button>
         </div>
         <p className="text-sm text-neutral-500 sm:col-span-2">
           Choose any flat. If the monthly bill is missing, the system will create that month&apos;s pending bill first when possible.
         </p>
 
-        <select className="border rounded px-3 py-2 sm:col-span-2" name="flat_id" value={form.flat_id} onChange={onChange}>
+        <Select className="sm:col-span-2" name="flat_id" value={form.flat_id} onChange={onChange}>
           {flats.map((flat) => {
             const displayName = flat.owner_name || flat.user_name || "—";
             return (
@@ -159,7 +163,7 @@ export default function AdminPaymentEntry() {
             );
           })}
           {flats.length === 0 ? <option value="">No flats found</option> : null}
-        </select>
+        </Select>
 
         <div className="sm:col-span-2 text-sm text-neutral-600">
           {selectedFlat ? (
@@ -173,22 +177,21 @@ export default function AdminPaymentEntry() {
           )}
         </div>
 
-        <input
-          className="border rounded px-3 py-2"
+        <Input
           name="amount"
           placeholder={selectedRecord ? `Default ₹${selectedRecord.amount}` : "Leave blank for full bill amount"}
           value={form.amount}
           onChange={onChange}
         />
-        <select className="border rounded px-3 py-2" name="payment_mode" value={form.payment_mode} onChange={onChange}>
+        <Select name="payment_mode" value={form.payment_mode} onChange={onChange}>
           <option value="CASH">CASH</option>
           <option value="UPI">UPI</option>
           <option value="BANK">BANK</option>
-        </select>
-        <button className="bg-blue-600 text-white rounded px-4 py-2" disabled={!form.flat_id || !month || !year}>
-          Submit
-        </button>
+        </Select>
+        <Button disabled={!form.flat_id || !month || !year}>Submit</Button>
       </form>
+        </CardContent>
+      </Card>
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
       {message ? <p className="text-sm mt-2">{message}</p> : null}
     </main>

@@ -56,7 +56,8 @@ export default function AdminDashboard() {
   }, []);
 
   return (
-    <div className="animate-slideUp">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="animate-slideUp">
       <AdminNav />
       <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent mb-8">
         Admin Dashboard
@@ -311,6 +312,7 @@ export default function AdminDashboard() {
           </div>
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </main>
   );
 }

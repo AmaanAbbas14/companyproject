@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "./ui/cn";
 import { apiRequestAuth } from "../services/api";
+import { subscribeForegroundMessages } from "../services/fcm";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
@@ -43,6 +45,31 @@ export default function UserNav() {
   }, []);
 
   useEffect(() => {
+    let unsubscribe;
+
+    async function bindForegroundNotifications() {
+      try {
+        unsubscribe = await subscribeForegroundMessages((payload) => {
+          const item = {
+            id: `fg-${Date.now()}`,
+            title: payload.notification?.title || "Notification",
+            message: payload.notification?.body || "",
+            created_at: new Date().toISOString()
+          };
+          setNotes((current) => [item, ...current]);
+        });
+      } catch {
+        // Foreground messaging is optional.
+      }
+    }
+
+    bindForegroundNotifications();
+    return () => {
+      if (typeof unsubscribe === "function") unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
     function handleOutsideClick(event) {
       if (panelRef.current && !panelRef.current.contains(event.target)) {
         setOpen(false);
@@ -54,16 +81,19 @@ export default function UserNav() {
   }, []);
 
   return (
-    <nav className="mb-8">
-      <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/85 shadow-[var(--shadow-soft)] backdrop-blur-sm">
-        <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-emerald-900 via-teal-800 to-cyan-800 px-5 py-5 text-white">
+    <nav className="relative z-50 mb-8">
+      <div className="relative rounded-[1.75rem] border border-white/70 bg-white/85 shadow-[var(--shadow-soft)] backdrop-blur-sm">
+        <div className="rounded-t-[1.75rem] bg-gradient-to-r from-emerald-900 via-teal-800 to-cyan-800 px-5 py-5 text-white">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-xs uppercase tracking-[0.2em] text-emerald-100/80">Resident Portal</div>
             <div className="mt-1 font-semibold text-lg">Society Subscription</div>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="hidden rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-emerald-50/90 sm:block">Bills, receipts, payments</div>
-            <div className="relative" ref={panelRef}>
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <div className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-emerald-50/90">
+              Bills, receipts, payments
+            </div>
+            <div className="relative z-50" ref={panelRef}>
               <button
                 type="button"
                 onClick={() => setOpen((current) => !current)}
@@ -73,21 +103,21 @@ export default function UserNav() {
                 <span className="text-lg">🔔</span>
                 {notes.length > 0 ? (
                   <span className="absolute -right-1 -top-1 min-w-[1.35rem] rounded-full bg-amber-400 px-1.5 py-0.5 text-center text-[10px] font-semibold text-emerald-950">
-                    {notes.length > 9 ? "9+" : notes.length}
+                    {notes.length}
                   </span>
                 ) : null}
               </button>
 
               {open ? (
-                <div className="absolute right-0 z-20 mt-3 w-[22rem] overflow-hidden rounded-2xl border border-emerald-100 bg-white text-neutral-900 shadow-2xl shadow-emerald-950/15">
+                <div className="absolute right-0 z-[100] mt-3 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-emerald-100 bg-white text-neutral-900 shadow-2xl shadow-emerald-950/15">
                   <div className="border-b border-neutral-100 bg-neutral-50 px-4 py-3">
                     <div className="text-sm font-semibold">Notifications</div>
                     <div className="text-xs text-neutral-500">Admin reminders and updates</div>
                   </div>
-                  <div className="max-h-80 overflow-y-auto">
+                  <div className="max-h-96 overflow-y-auto">
                     {error ? <div className="px-4 py-3 text-sm text-red-600">{error}</div> : null}
                     {!error && notes.length === 0 ? (
-                      <div className="px-4 py-6 text-sm text-neutral-500">Abhi tak koi notification nahi aayi.</div>
+                      <div className="px-4 py-6 text-sm text-neutral-500">No notifications yet.</div>
                     ) : null}
                     {notes.slice(0, 8).map((note) => (
                       <div key={note.id} className="border-b border-neutral-100 px-4 py-3 last:border-b-0">
@@ -100,18 +130,20 @@ export default function UserNav() {
                     ))}
                   </div>
                   <div className="border-t border-neutral-100 bg-neutral-50 px-4 py-2 text-xs text-neutral-500">
-                    Latest {Math.min(notes.length, 8)} notification(s)
+                    Total {notes.length} notification(s)
                   </div>
                 </div>
               ) : null}
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2 px-3 py-3">
+        </div>
+        <div className="overflow-x-auto rounded-b-[1.75rem] px-3 py-3">
+          <div className="flex min-w-max gap-2">
           {links.map((l) => {
             const active = pathname === l.href;
             return (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 className={cn(
@@ -122,9 +154,10 @@ export default function UserNav() {
                 )}
               >
                 {l.label}
-              </a>
+              </Link>
             );
           })}
+          </div>
         </div>
       </div>
     </nav>

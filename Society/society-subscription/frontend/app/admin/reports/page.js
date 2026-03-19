@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
@@ -74,11 +76,15 @@ export default function AdminReports() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Reports</h1>
 
-      <div className="mt-6 border rounded p-4 space-y-4">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Monthly Report</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2">
           <input className="border rounded px-3 py-2" placeholder="Month (1-12)" value={month} onChange={(e) => setMonth(e.target.value)} />
           <input className="border rounded px-3 py-2" placeholder="Year (2026)" value={year} onChange={(e) => setYear(e.target.value)} />
@@ -98,35 +104,41 @@ export default function AdminReports() {
             <p>Online: ₹{monthly.online_total || 0}</p>
           </div>
         ) : null}
-      </div>
+        </CardContent>
+      </Card>
 
-      <div className="mt-6 border rounded p-4 space-y-4">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Yearly Report</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2">
           <input className="border rounded px-3 py-2" placeholder="Year (2026)" value={yearOnly} onChange={(e) => setYearOnly(e.target.value)} />
           <button className="bg-emerald-600 text-white rounded px-4 py-2" onClick={loadYearly}>Run Yearly</button>
           <button className="bg-neutral-800 text-white rounded px-4 py-2" onClick={() => download(`/api/admin/reports/yearly?year=${yearOnly}&format=csv`, `yearly-${yearOnly}.csv`)}>CSV</button>
           <button className="bg-neutral-800 text-white rounded px-4 py-2" onClick={() => download(`/api/admin/reports/yearly?year=${yearOnly}&format=pdf`, `yearly-${yearOnly}.pdf`)}>PDF</button>
         </div>
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+        <Table>
+          <THead>
             <tr>
-              <th className="text-left p-2">Month</th>
-              <th className="text-left p-2">Total Collected</th>
+              <TH>Month</TH>
+              <TH>Total Collected</TH>
             </tr>
-          </thead>
-          <tbody>
+          </THead>
+          <TBody>
             {yearly.map((r) => (
-              <tr key={r.month} className="border-t">
-                <td className="p-2">{r.month}</td>
-                <td className="p-2">₹{r.total_collected}</td>
-              </tr>
+              <TR key={r.month}>
+                <TD>{r.month}</TD>
+                <TD>₹{r.total_collected}</TD>
+              </TR>
             ))}
             {yearly.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="2">No data</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={2}>No data</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+          </TBody>
+        </Table>
+        </CardContent>
+      </Card>
 
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
     </main>

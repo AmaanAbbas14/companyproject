@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Badge from "../../../components/ui/Badge";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
@@ -149,7 +153,7 @@ export default function AdminMonthlyRecords() {
   }, [records, statusFilter]);
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Monthly Records</h1>
       <p className="mt-2 text-sm text-neutral-600">
@@ -158,38 +162,40 @@ export default function AdminMonthlyRecords() {
 
       <div className="mt-6 flex flex-wrap gap-2">
         <input
-          className="border rounded px-3 py-2"
+          className="h-11 rounded-xl border border-neutral-300/90 bg-white/95 px-3.5 text-sm outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
           type="month"
           value={period}
           onChange={(e) => setPeriod(e.target.value)}
         />
-        <button className="bg-emerald-600 text-white rounded px-4 py-2" onClick={downloadPDF} disabled={!month || !year}>
-          Download PDF
-        </button>
-        <button className="bg-blue-600 text-white rounded px-4 py-2" onClick={generatePending}>
-          Generate Selected Month
-        </button>
-        <button className="bg-neutral-800 text-white rounded px-4 py-2" onClick={backfillAllGaps}>
-          Backfill All Gaps
-        </button>
+        <Button variant="success" onClick={downloadPDF} disabled={!month || !year}>Download PDF</Button>
+        <Button onClick={generatePending}>Generate Selected Month</Button>
+        <Button variant="secondary" onClick={backfillAllGaps}>Backfill All Gaps</Button>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-4">
-        <div className="rounded border bg-white p-4">
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Paid Flats</div>
           <div className="mt-1 text-xl font-semibold">{summary.paid}</div>
-        </div>
-        <div className="rounded border bg-white p-4">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Pending Flats</div>
           <div className="mt-1 text-xl font-semibold">{summary.pending}</div>
-        </div>
-        <div className="rounded border bg-white p-4">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Paid Amount</div>
           <div className="mt-1 text-xl font-semibold">{currency(summary.paidAmount)}</div>
-        </div>
-        <div className="rounded border bg-white p-4">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Pending Amount</div>
           <div className="mt-1 text-xl font-semibold">{currency(summary.pendingAmount)}</div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -224,52 +230,55 @@ export default function AdminMonthlyRecords() {
       {message ? <p className="text-emerald-700 text-sm mt-2">{message}</p> : null}
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
-      <div className="mt-6 border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Monthly Entries</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <THead>
             <tr>
-              <th className="text-left p-2">Flat</th>
-              <th className="text-left p-2">Owner</th>
-              <th className="text-left p-2">Resident</th>
-              <th className="text-left p-2">Amount</th>
-              <th className="text-left p-2">Status</th>
-              <th className="text-left p-2">Payment Mode</th>
-              <th className="text-left p-2">Action</th>
+              <TH>Flat</TH>
+              <TH>Owner</TH>
+              <TH>Resident</TH>
+              <TH>Amount</TH>
+              <TH>Status</TH>
+              <TH>Payment Mode</TH>
+              <TH>Action</TH>
             </tr>
-          </thead>
-          <tbody>
+            </THead>
+            <TBody>
             {filteredRecords.map((r) => (
-              <tr key={`${r.flat_id}-${r.id || "derived"}`} className="border-t">
-                <td className="p-2">{r.flat_number}</td>
-                <td className="p-2">{r.owner_name || "-"}</td>
-                <td className="p-2">{r.resident_name || "-"}</td>
-                <td className="p-2">{r.amount ? currency(r.amount) : "-"}</td>
-                <td className="p-2">
-                  <span className={
-                    r.status === "PAID"
-                      ? "text-emerald-700 font-medium"
-                      : r.status === "PENDING"
-                        ? "text-amber-700 font-medium"
-                        : "text-neutral-500"
-                  }>
+              <TR key={`${r.flat_id}-${r.id || "derived"}`}>
+                <TD>{r.flat_number}</TD>
+                <TD>{r.owner_name || "-"}</TD>
+                <TD>{r.resident_name || "-"}</TD>
+                <TD>{r.amount ? currency(r.amount) : "-"}</TD>
+                <TD>
+                  <Badge
+                    variant={
+                      r.status === "PAID" ? "success" : r.status === "PENDING" ? "warning" : "neutral"
+                    }
+                  >
                     {r.status}
-                  </span>
+                  </Badge>
                   {r.reason ? <div className="text-xs text-neutral-500 mt-1">{r.reason}</div> : null}
-                </td>
-                <td className="p-2">{r.payment_mode || "-"}</td>
-                <td className="p-2">
+                </TD>
+                <TD>{r.payment_mode || "-"}</TD>
+                <TD>
                   {!r.can_mark_paid ? "-" : (
                     <button className="text-blue-700" onClick={() => markPaid(r)}>Mark Paid</button>
                   )}
-                </td>
-              </tr>
+                </TD>
+              </TR>
             ))}
             {filteredRecords.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="7">No records</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={7}>No records</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+            </TBody>
+          </Table>
+        </CardContent>
+      </Card>
     </main>
   );
 }

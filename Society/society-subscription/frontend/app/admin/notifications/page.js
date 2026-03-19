@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Select from "../../../components/ui/Select";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
@@ -74,68 +79,88 @@ export default function AdminNotifications() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Notifications</h1>
+      <p className="mt-2 text-sm text-neutral-600">
+        Send announcements to all residents or target selected recipients, then review your recent notification history.
+      </p>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-3">
-        <input className="border rounded px-3 py-2 w-full" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <textarea className="border rounded px-3 py-2 w-full" placeholder="Message" value={message} onChange={(e) => setMessage(e.target.value)} />
-        <div className="space-y-2 text-sm">
-          <label className="block font-medium">Send To</label>
-          <select className="border rounded px-3 py-2" value={audienceType} onChange={(e) => setAudienceType(e.target.value)}>
-            <option value="all">All Residents</option>
-            <option value="selected">Selected Residents</option>
-          </select>
-        </div>
-        {audienceType === "selected" ? (
-          <div className="border rounded p-3 max-h-56 overflow-auto text-sm space-y-2">
-            {residents.map((resident) => (
-              <label key={resident.id} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={selectedResidents.includes(resident.id)}
-                  onChange={() => toggleResident(resident.id)}
-                />
-                <span>{resident.name} ({resident.email})</span>
-              </label>
-            ))}
-            {residents.length === 0 ? <p className="text-neutral-500">No residents found</p> : null}
-          </div>
-        ) : null}
-        <button className="bg-blue-600 text-white rounded px-4 py-2">Send</button>
-      </form>
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Compose Notification</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={onSubmit} className="space-y-4">
+            <Input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <textarea
+              className="min-h-32 w-full rounded-xl border border-neutral-300/90 bg-white/95 px-3.5 py-3 text-sm outline-none transition duration-200 placeholder:text-neutral-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              placeholder="Message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
+            <div className="space-y-2 text-sm">
+              <label className="block font-medium">Send To</label>
+              <Select value={audienceType} onChange={(e) => setAudienceType(e.target.value)}>
+                <option value="all">All Residents</option>
+                <option value="selected">Selected Residents</option>
+              </Select>
+            </div>
+            {audienceType === "selected" ? (
+              <div className="max-h-56 overflow-auto rounded-[1.2rem] border border-neutral-200 bg-white/80 p-3 text-sm space-y-2">
+                {residents.map((resident) => (
+                  <label key={resident.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-neutral-50">
+                    <input
+                      type="checkbox"
+                      checked={selectedResidents.includes(resident.id)}
+                      onChange={() => toggleResident(resident.id)}
+                    />
+                    <span>{resident.name} ({resident.email})</span>
+                  </label>
+                ))}
+                {residents.length === 0 ? <p className="text-neutral-500">No residents found</p> : null}
+              </div>
+            ) : null}
+            <Button type="submit">Send Notification</Button>
+          </form>
+        </CardContent>
+      </Card>
 
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
       {info ? <p className="text-emerald-700 text-sm mt-2">{info}</p> : null}
 
-      <div className="mt-6 border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Recent Notifications</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <THead>
             <tr>
-              <th className="text-left p-2">Title</th>
-              <th className="text-left p-2">Message</th>
-              <th className="text-left p-2">Audience</th>
-              <th className="text-left p-2">Created</th>
+              <TH>Title</TH>
+              <TH>Message</TH>
+              <TH>Audience</TH>
+              <TH>Created</TH>
             </tr>
-          </thead>
-          <tbody>
+            </THead>
+            <TBody>
             {list.map((n) => (
-              <tr key={n.id} className="border-t">
-                <td className="p-2">{n.title}</td>
-                <td className="p-2">{n.message}</td>
-                <td className="p-2">
+              <TR key={n.id}>
+                <TD>{n.title}</TD>
+                <TD>{n.message}</TD>
+                <TD>
                   {n.audience_type === "selected" ? `Selected (${n.recipients_count || 0})` : "All Residents"}
-                </td>
-                <td className="p-2">{String(n.created_at).slice(0, 10)}</td>
-              </tr>
+                </TD>
+                <TD>{String(n.created_at).slice(0, 10)}</TD>
+              </TR>
             ))}
             {list.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="4">No notifications</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={4}>No notifications</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+            </TBody>
+          </Table>
+        </CardContent>
+      </Card>
     </main>
   );
 }

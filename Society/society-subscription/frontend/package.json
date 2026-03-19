@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "clean": "node scripts/clean-next.js",
-    "predev": "node scripts/gen-fcm-sw.js",
+    "predev": "npm run clean && node scripts/gen-fcm-sw.js",
     "dev": "next dev",
     "dev:clean": "npm run clean && next dev",
     "prebuild": "node scripts/gen-fcm-sw.js",

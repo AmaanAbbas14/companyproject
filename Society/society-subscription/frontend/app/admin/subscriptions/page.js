@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Select from "../../../components/ui/Select";
+import Badge from "../../../components/ui/Badge";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 import { FLAT_TYPE_OPTIONS } from "../../../constants/flatTypes";
@@ -122,22 +128,32 @@ export default function AdminSubscriptions() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Subscription Plans</h1>
+      <p className="mt-2 text-sm text-neutral-600">
+        Manage flat-type pricing and effective dates without breaking month-based billing history.
+      </p>
 
-      <form onSubmit={onSubmit} className="mt-6 grid gap-3 sm:grid-cols-4">
-        <select className="border rounded px-3 py-2 disabled:bg-neutral-100" name="flat_type" value={form.flat_type} onChange={onChange} disabled={Boolean(editingPlanId)}>
-          <option value="">Select Flat Type</option>
-          {FLAT_TYPE_OPTIONS.map((option) => (
-            <option key={option} value={option}>{option}</option>
-          ))}
-        </select>
-        <input className="border rounded px-3 py-2" name="monthly_amount" placeholder="Monthly Amount" value={form.monthly_amount} onChange={onChange} />
-        <input className="border rounded px-3 py-2" type="date" name="effective_from" value={form.effective_from} onChange={onChange} />
-        <input className="border rounded px-3 py-2" type="date" name="effective_to" value={form.effective_to} onChange={onChange} />
-        <button className="bg-blue-600 text-white rounded px-4 py-2">{editingPlanId ? "Update Plan" : "Add Plan"}</button>
-      </form>
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>{editingPlanId ? "Edit Plan" : "Add Plan"}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Select className="disabled:bg-neutral-100" name="flat_type" value={form.flat_type} onChange={onChange} disabled={Boolean(editingPlanId)}>
+              <option value="">Select Flat Type</option>
+              {FLAT_TYPE_OPTIONS.map((option) => (
+                <option key={option} value={option}>{option}</option>
+              ))}
+            </Select>
+            <Input name="monthly_amount" placeholder="Monthly Amount" value={form.monthly_amount} onChange={onChange} />
+            <Input type="date" name="effective_from" value={form.effective_from} onChange={onChange} />
+            <Input type="date" name="effective_to" value={form.effective_to} onChange={onChange} />
+            <Button className="sm:w-fit" type="submit">{editingPlanId ? "Update Plan" : "Add Plan"}</Button>
+          </form>
+        </CardContent>
+      </Card>
       {editingPlanId ? (
         <div className="mt-2 flex items-center gap-3 text-sm text-neutral-600">
           <span>Editing subscription #{editingPlanId}. Flat type is locked during edit.</span>
@@ -159,37 +175,44 @@ export default function AdminSubscriptions() {
       )}
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
-      <div className="mt-6 border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Plan History</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <THead>
             <tr>
-              <th className="text-left p-2">Flat Type</th>
-              <th className="text-left p-2">Amount</th>
-              <th className="text-left p-2">Effective From</th>
-              <th className="text-left p-2">Effective To</th>
-              <th className="text-left p-2">Status</th>
-              <th className="text-left p-2">Action</th>
+              <TH>Flat Type</TH>
+              <TH>Amount</TH>
+              <TH>Effective From</TH>
+              <TH>Effective To</TH>
+              <TH>Status</TH>
+              <TH>Action</TH>
             </tr>
-          </thead>
-          <tbody>
+            </THead>
+            <TBody>
             {plans.map((p) => (
-              <tr key={p.id} className="border-t">
-                <td className="p-2">{p.flat_type}</td>
-                <td className="p-2">₹{p.monthly_amount}</td>
-                <td className="p-2">{String(p.effective_from).slice(0, 10)}</td>
-                <td className="p-2">{p.effective_to ? String(p.effective_to).slice(0, 10) : "-"}</td>
-                <td className="p-2">{p.plan_status}</td>
-                <td className="p-2">
+              <TR key={p.id}>
+                <TD>{p.flat_type}</TD>
+                <TD>₹{p.monthly_amount}</TD>
+                <TD>{String(p.effective_from).slice(0, 10)}</TD>
+                <TD>{p.effective_to ? String(p.effective_to).slice(0, 10) : "-"}</TD>
+                <TD>
+                  <Badge variant={p.plan_status === "ACTIVE" ? "success" : "neutral"}>{p.plan_status}</Badge>
+                </TD>
+                <TD>
                   <button className="text-blue-600" type="button" onClick={() => startEdit(p)}>Edit</button>
-                </td>
-              </tr>
+                </TD>
+              </TR>
             ))}
             {plans.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="6">No plans</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={6}>No plans</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+            </TBody>
+          </Table>
+        </CardContent>
+      </Card>
     </main>
   );
 }

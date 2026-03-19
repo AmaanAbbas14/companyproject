@@ -1,12 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import AdminNav from "../../../components/AdminNav";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Badge from "../../../components/ui/Badge";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { apiRequestAuth } from "../../../services/api";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
 export default function AdminProfile() {
   const user = useAuthGuard("admin");
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [message, setMessage] = useState("");
   const [passForm, setPassForm] = useState({ new_password: "" });
@@ -85,65 +91,106 @@ export default function AdminProfile() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
       <h1 className="text-2xl font-semibold">Admin Profile</h1>
-      <form onSubmit={onSubmit} className="mt-6 grid gap-3 sm:grid-cols-2">
-        <input className="border rounded px-3 py-2" name="name" placeholder="Name" value={form.name} onChange={onChange} />
-        <input className="border rounded px-3 py-2" name="email" placeholder="Email" value={form.email} onChange={onChange} />
-        <input className="border rounded px-3 py-2" name="phone" placeholder="Phone" value={form.phone} onChange={onChange} />
-        <button className="bg-blue-600 text-white rounded px-4 py-2">Save</button>
-      </form>
-      {message ? <p className="text-sm mt-2">{message}</p> : null}
+      <p className="mt-2 text-sm text-neutral-600">
+        Manage your admin details, reset your password, and adjust roles for linked users.
+      </p>
 
-      <form onSubmit={onChangePassword} className="mt-8 grid gap-3 sm:grid-cols-2">
-        <input
-          className="border rounded px-3 py-2 sm:col-span-2"
-          name="new_password"
-          placeholder="New Password"
-          value={passForm.new_password}
-          onChange={(e) => setPassForm({ ...passForm, new_password: e.target.value })}
-        />
-        <button className="bg-blue-600 text-white rounded px-4 py-2 sm:col-span-2">Change Password</button>
-      </form>
-      {passMsg ? <p className="text-sm mt-2">{passMsg}</p> : null}
+      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_1.1fr]">
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Admin Details</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+                <Input name="name" placeholder="Name" value={form.name} onChange={onChange} />
+                <Input name="email" placeholder="Email" value={form.email} onChange={onChange} />
+                <Input className="sm:col-span-2" name="phone" placeholder="Phone" value={form.phone} onChange={onChange} />
+                <Button className="sm:col-span-2 sm:w-fit" type="submit">Save Profile</Button>
+              </form>
+              {message ? <p className="mt-3 text-sm text-neutral-700">{message}</p> : null}
+            </CardContent>
+          </Card>
 
-      <div className="mt-10 border rounded p-4">
-        <h2 className="text-lg font-semibold">User Roles</h2>
-        <p className="mt-1 text-sm text-neutral-600">Promote or demote Google-linked users between resident and admin.</p>
-        <div className="mt-4 space-y-3">
-          {users.map((item) => (
-            <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 border rounded p-3">
-              <div className="text-sm">
-                <div className="font-medium">{item.name || "Unnamed user"}</div>
-                <div className="text-neutral-600">{item.email || "No email"} {item.google_id ? "• Google linked" : ""}</div>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-neutral-600">Current: {item.role}</span>
-                <button
-                  className="border rounded px-3 py-1 text-sm"
-                  disabled={item.role === "resident"}
-                  onClick={() => updateRole(item, "resident")}
-                >
-                  Make Resident
-                </button>
-                <button
-                  className="bg-blue-600 text-white rounded px-3 py-1 text-sm"
-                  disabled={item.role === "admin"}
-                  onClick={() => updateRole(item, "admin")}
-                >
-                  Make Admin
-                </button>
-              </div>
-            </div>
-          ))}
-          {users.length === 0 ? <p className="text-sm text-neutral-500">No users found.</p> : null}
+          <Card>
+            <CardHeader>
+              <CardTitle>Password</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={onChangePassword} className="grid gap-3">
+                <Input
+                  name="new_password"
+                  type="password"
+                  placeholder="New Password"
+                  value={passForm.new_password}
+                  onChange={(e) => setPassForm({ ...passForm, new_password: e.target.value })}
+                />
+                <Button className="w-full sm:w-fit" type="submit">Change Password</Button>
+              </form>
+              {passMsg ? <p className="mt-3 text-sm text-neutral-700">{passMsg}</p> : null}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Session</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-neutral-600">Log out of the admin portal on this device.</p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  localStorage.clear();
+                  router.push("/");
+                }}
+              >
+                Logout
+              </Button>
+            </CardContent>
+          </Card>
         </div>
-        {roleMsg ? <p className="text-sm mt-3">{roleMsg}</p> : null}
-      </div>
 
-      <div className="mt-6">
-        <button className="border rounded px-4 py-2" onClick={() => { localStorage.clear(); window.location.href = "/"; }}>Logout</button>
+        <Card>
+          <CardHeader>
+            <CardTitle>User Roles</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-neutral-600">Promote or demote Google-linked users between resident and admin.</p>
+            <div className="mt-4 space-y-3">
+              {users.map((item) => (
+                <div key={item.id} className="flex flex-col gap-3 rounded-[1.1rem] border border-neutral-200/80 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="text-sm">
+                    <div className="font-medium">{item.name || "Unnamed user"}</div>
+                    <div className="text-neutral-600">{item.email || "No email"} {item.google_id ? "• Google linked" : ""}</div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={item.role === "admin" ? "info" : "neutral"}>Current: {item.role}</Badge>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={item.role === "resident"}
+                      onClick={() => updateRole(item, "resident")}
+                    >
+                      Make Resident
+                    </Button>
+                    <Button
+                      size="sm"
+                      disabled={item.role === "admin"}
+                      onClick={() => updateRole(item, "admin")}
+                    >
+                      Make Admin
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              {users.length === 0 ? <p className="text-sm text-neutral-500">No users found.</p> : null}
+            </div>
+            {roleMsg ? <p className="mt-3 text-sm text-neutral-700">{roleMsg}</p> : null}
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

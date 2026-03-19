@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import UserNav from "../../components/UserNav";
 import Badge from "../../components/ui/Badge";
+import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
+import { Table, TBody, TD, TH, THead, TR } from "../../components/ui/Table";
 import { apiRequestAuth } from "../../services/api";
 import { useAuthGuard } from "../../services/useAuthGuard";
 
@@ -39,7 +42,7 @@ export default function UserSubscriptions() {
   }, { paid: 0, pending: 0, amount: 0 });
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <UserNav />
       <h1 className="text-2xl font-semibold">Subscriptions</h1>
       <p className="mt-2 text-sm text-neutral-600">
@@ -48,79 +51,90 @@ export default function UserSubscriptions() {
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded border bg-white p-4">
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Total Bills</div>
           <div className="mt-1 text-xl font-semibold">{records.length}</div>
-        </div>
-        <div className="rounded border bg-white p-4">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Paid / Pending</div>
           <div className="mt-1 text-xl font-semibold">{totals.paid} / {totals.pending}</div>
-        </div>
-        <div className="rounded border bg-white p-4">
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="py-5">
           <div className="text-xs text-neutral-500">Total Billed Amount</div>
           <div className="mt-1 text-xl font-semibold">{currency(totals.amount)}</div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
 
-      <div className="mt-6 border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-neutral-100">
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Subscription Records</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <THead>
             <tr>
-              <th className="text-left p-2">Month</th>
-              <th className="text-left p-2">Amount</th>
-              <th className="text-left p-2">Status</th>
-              <th className="text-left p-2">Payment Mode</th>
-              <th className="text-left p-2">Receipt</th>
-              <th className="text-left p-2">Details</th>
+              <TH>Month</TH>
+              <TH>Amount</TH>
+              <TH>Status</TH>
+              <TH>Payment Mode</TH>
+              <TH>Receipt</TH>
+              <TH>Details</TH>
             </tr>
-          </thead>
-          <tbody>
+            </THead>
+            <TBody>
             {records.map((r) => (
-              <tr key={r.id} className="border-t">
-                <td className="p-2">
-                  <a className="text-emerald-700" href={`/subscriptions/${r.year}-${String(r.month).padStart(2, "0")}`}>
+              <TR key={r.id}>
+                <TD>
+                  <Link className="text-emerald-700 hover:underline" href={`/subscriptions/${r.year}-${String(r.month).padStart(2, "0")}`}>
                     {r.month}/{r.year}
-                  </a>
-                </td>
-                <td className="p-2">{currency(r.amount)}</td>
-                <td className="p-2">
+                  </Link>
+                </TD>
+                <TD>{currency(r.amount)}</TD>
+                <TD>
                   <Badge variant={r.status === "PAID" ? "success" : "warning"}>{r.status}</Badge>
-                </td>
-                <td className="p-2">{r.payment_mode_paid || r.payment_mode || "-"}</td>
-                <td className="p-2">
+                </TD>
+                <TD>{r.payment_mode_paid || r.payment_mode || "-"}</TD>
+                <TD>
                   {r.payment_id ? (
-                    <a
+                    <Link
                       className="text-emerald-700 hover:underline"
                       href={`/subscriptions/${r.year}-${String(r.month).padStart(2, "0")}`}
                     >
                       View Receipt
-                    </a>
+                    </Link>
                   ) : (
                     "-"
                   )}
-                </td>
-                <td className="p-2">
+                </TD>
+                <TD>
                   {r.status === "PENDING" ? (
-                    <a
+                    <Link
                       href={`/pay-now?month=${r.month}&year=${r.year}`}
                       className="text-emerald-700 hover:underline font-medium"
                     >
                       Pay Now
-                    </a>
+                    </Link>
                   ) : (
-                    <a className="text-emerald-700 hover:underline" href={`/subscriptions/${r.year}-${String(r.month).padStart(2, "0")}`}>
+                    <Link className="text-emerald-700 hover:underline" href={`/subscriptions/${r.year}-${String(r.month).padStart(2, "0")}`}>
                       View Details
-                    </a>
+                    </Link>
                   )}
-                </td>
-              </tr>
+                </TD>
+              </TR>
             ))}
             {records.length === 0 ? (
-              <tr><td className="p-3 text-neutral-500" colSpan="6">No records</td></tr>
+              <TR><TD className="text-neutral-500" colSpan={6}>No records</TD></TR>
             ) : null}
-          </tbody>
-        </table>
-      </div>
+            </TBody>
+          </Table>
+        </CardContent>
+      </Card>
     </main>
   );
 }

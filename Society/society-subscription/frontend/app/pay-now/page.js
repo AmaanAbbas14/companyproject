@@ -2,10 +2,39 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Script from "next/script";
 import UserNav from "../../components/UserNav";
 import { apiRequestAuth } from "../../services/api";
 import { useAuthGuard } from "../../services/useAuthGuard";
+
+const RAZORPAY_SDK_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+
+function loadRazorpaySdk() {
+  if (typeof window === "undefined") {
+    return Promise.resolve(false);
+  }
+  if (window.Razorpay) {
+    return Promise.resolve(true);
+  }
+
+  const existingScript = document.querySelector(`script[src="${RAZORPAY_SDK_SRC}"]`);
+  if (existingScript) {
+    return new Promise((resolve) => {
+      const onLoad = () => resolve(Boolean(window.Razorpay));
+      const onError = () => resolve(false);
+      existingScript.addEventListener("load", onLoad, { once: true });
+      existingScript.addEventListener("error", onError, { once: true });
+    });
+  }
+
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = RAZORPAY_SDK_SRC;
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 function PayNowContent() {
   useAuthGuard("resident");
@@ -15,9 +44,29 @@ function PayNowContent() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
+  const [sdkReady, setSdkReady] = useState(false);
+  const [sdkError, setSdkError] = useState("");
 
   useEffect(() => {
     loadData();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function prepareSdk() {
+      const loaded = await loadRazorpaySdk();
+      if (!active) return;
+      setSdkReady(loaded);
+      if (!loaded) {
+        setSdkError("Razorpay checkout could not be loaded. Check your network, browser extensions, or site allow-lists and try again.");
+      }
+    }
+
+    prepareSdk();
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -50,6 +99,19 @@ function PayNowContent() {
     setError("");
     setLoading(true);
     try {
+      if (!process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID) {
+        setError("Razorpay public key is missing in frontend environment.");
+        return;
+      }
+
+      const loaded = window.Razorpay ? true : await loadRazorpaySdk();
+      setSdkReady(loaded);
+      if (!loaded) {
+        setSdkError("Razorpay checkout could not be loaded. Check your network, browser extensions, or site allow-lists and try again.");
+        setError("Payment gateway failed to load.");
+        return;
+      }
+
       const orderRes = await apiRequestAuth("/api/payments/order", {
         method: "POST",
         body: JSON.stringify({ month: selected.month, year: selected.year })
@@ -78,14 +140,13 @@ function PayNowContent() {
       };
 
       if (!window.Razorpay) {
-        setError("Razorpay script not loaded");
-        setLoading(false);
+        setError("Payment gateway failed to load.");
         return;
       }
       const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) {
-      setError("Payment failed to start");
+      setError(err.message || "Payment failed to start");
     } finally {
       setLoading(false);
     }
@@ -118,15 +179,14 @@ function PayNowContent() {
         <button
           className="bg-emerald-600 text-white rounded px-4 py-2 disabled:opacity-60"
           onClick={handlePay}
-          disabled={!selected || loading}
+          disabled={!selected || loading || !sdkReady}
         >
-          {loading ? "Starting..." : "Pay with Razorpay"}
+          {loading ? "Starting..." : sdkReady ? "Pay with Razorpay" : "Loading payment gateway..."}
         </button>
 
         {error ? <p className="text-red-600 text-sm">{error}</p> : null}
+        {sdkError ? <p className="text-red-600 text-sm">{sdkError}</p> : null}
       </div>
-
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
     </main>
   );
 }

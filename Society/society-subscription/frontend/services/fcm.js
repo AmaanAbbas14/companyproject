@@ -9,6 +9,11 @@ function isConfiguredValue(value) {
   return !String(value).includes("your_firebase_");
 }
 
+function isLikelyValidVapidKey(value) {
+  const normalized = String(value || "").trim();
+  return /^[A-Za-z0-9_-]+$/.test(normalized) && normalized.length >= 80;
+}
+
 function ensureFirebaseConfigured() {
   const required = [
     process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -22,6 +27,10 @@ function ensureFirebaseConfigured() {
 
   if (!required.every(isConfiguredValue)) {
     throw new Error("Firebase notification config is missing");
+  }
+
+  if (!isLikelyValidVapidKey(process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY)) {
+    throw new Error("Firebase VAPID key is invalid");
   }
 }
 

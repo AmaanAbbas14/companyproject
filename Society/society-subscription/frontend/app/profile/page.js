@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import UserNav from "../../components/UserNav";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
+import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
 import { apiRequestAuth } from "../../services/api";
 import { useAuthGuard } from "../../services/useAuthGuard";
 
 export default function UserProfile() {
   const user = useAuthGuard("resident");
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [message, setMessage] = useState("");
   const [passForm, setPassForm] = useState({ current_password: "", new_password: "" });
@@ -53,26 +58,74 @@ export default function UserProfile() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <UserNav />
       <h1 className="text-2xl font-semibold">Profile</h1>
-      <form onSubmit={onSubmit} className="mt-6 grid gap-3 sm:grid-cols-2">
-        <input className="border rounded px-3 py-2" name="name" placeholder="Name" value={form.name} onChange={onChange} />
-        <input className="border rounded px-3 py-2" name="email" placeholder="Email" value={form.email} onChange={onChange} />
-        <input className="border rounded px-3 py-2" name="phone" placeholder="Phone" value={form.phone} onChange={onChange} />
-        <button className="bg-emerald-600 text-white rounded px-4 py-2">Save</button>
-      </form>
-      {message ? <p className="text-sm mt-2">{message}</p> : null}
+      <p className="mt-2 text-sm text-neutral-600">
+        Update your contact details, keep your account secure, and sign out when needed.
+      </p>
 
-      <form onSubmit={onChangePassword} className="mt-8 grid gap-3 sm:grid-cols-2">
-        <input className="border rounded px-3 py-2" name="current_password" placeholder="Current Password" value={passForm.current_password} onChange={(e) => setPassForm({ ...passForm, current_password: e.target.value })} />
-        <input className="border rounded px-3 py-2" name="new_password" placeholder="New Password" value={passForm.new_password} onChange={(e) => setPassForm({ ...passForm, new_password: e.target.value })} />
-        <button className="bg-emerald-600 text-white rounded px-4 py-2">Change Password</button>
-      </form>
-      {passMsg ? <p className="text-sm mt-2">{passMsg}</p> : null}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <Card>
+          <CardHeader>
+            <CardTitle>Resident Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+              <Input name="name" placeholder="Name" value={form.name} onChange={onChange} />
+              <Input name="email" placeholder="Email" value={form.email} onChange={onChange} />
+              <Input className="sm:col-span-2" name="phone" placeholder="Phone" value={form.phone} onChange={onChange} />
+              <Button className="sm:col-span-2 sm:w-fit" type="submit" variant="success">Save Profile</Button>
+            </form>
+            {message ? <p className="mt-3 text-sm text-neutral-700">{message}</p> : null}
+          </CardContent>
+        </Card>
 
-      <div className="mt-6">
-        <button className="border rounded px-4 py-2" onClick={() => { localStorage.clear(); window.location.href = "/"; }}>Logout</button>
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Password</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={onChangePassword} className="grid gap-3">
+                <Input
+                  name="current_password"
+                  type="password"
+                  placeholder="Current Password"
+                  value={passForm.current_password}
+                  onChange={(e) => setPassForm({ ...passForm, current_password: e.target.value })}
+                />
+                <Input
+                  name="new_password"
+                  type="password"
+                  placeholder="New Password"
+                  value={passForm.new_password}
+                  onChange={(e) => setPassForm({ ...passForm, new_password: e.target.value })}
+                />
+                <Button className="w-full sm:w-fit" type="submit" variant="success">Change Password</Button>
+              </form>
+              {passMsg ? <p className="mt-3 text-sm text-neutral-700">{passMsg}</p> : null}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Session</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-neutral-600">Sign out from this device and return to the home page.</p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  localStorage.clear();
+                  router.push("/");
+                }}
+              >
+                Logout
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </main>
   );

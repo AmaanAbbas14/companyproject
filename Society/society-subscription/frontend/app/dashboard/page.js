@@ -5,7 +5,6 @@ import UserNav from "../../components/UserNav";
 import { apiRequestAuth } from "../../services/api";
 import { useAuthGuard } from "../../services/useAuthGuard";
 import FcmRegister from "../../components/FcmRegister";
-import { subscribeForegroundMessages } from "../../services/fcm";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
 import { Table, TBody, TD, TH, THead, TR } from "../../components/ui/Table";
 import Badge from "../../components/ui/Badge";
@@ -17,7 +16,6 @@ function currency(value) {
 export default function UserDashboard() {
   useAuthGuard("resident");
   const [data, setData] = useState(null);
-  const [notes, setNotes] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -25,38 +23,12 @@ export default function UserDashboard() {
       try {
         const res = await apiRequestAuth("/api/user/dashboard");
         setData(res);
-        const n = await apiRequestAuth("/api/user/notifications");
-        setNotes(n);
       } catch (err) {
         if (err.status === 401 || err.status === 403) return;
         setError("Failed to load dashboard");
       }
     }
     load();
-  }, []);
-
-  useEffect(() => {
-    let unsubscribe;
-
-    async function bindForegroundNotifications() {
-      try {
-        unsubscribe = await subscribeForegroundMessages((payload) => {
-          const item = {
-            id: `fg-${Date.now()}`,
-            title: payload.notification?.title || "Notification",
-            message: payload.notification?.body || ""
-          };
-          setNotes((current) => [item, ...current]);
-        });
-      } catch {
-        // Foreground messaging is optional; registration flow surfaces setup errors.
-      }
-    }
-
-    bindForegroundNotifications();
-    return () => {
-      if (typeof unsubscribe === "function") unsubscribe();
-    };
   }, []);
 
   return (
@@ -107,9 +79,9 @@ export default function UserDashboard() {
         </Card>
         <Card>
           <CardContent className="py-5">
-            <div className="text-sm text-neutral-500">Notifications</div>
-            <div className="mt-1 text-2xl font-semibold">{notes.length}</div>
-            <div className="text-sm text-neutral-700">Latest updates and reminders</div>
+            <div className="text-sm text-neutral-500">Alerts</div>
+            <div className="mt-1 text-2xl font-semibold">Bell Icon</div>
+            <div className="text-sm text-neutral-700">Open the top-right bell to view notifications</div>
           </CardContent>
         </Card>
       </div>
@@ -221,26 +193,6 @@ export default function UserDashboard() {
               ) : null}
             </TBody>
           </Table>
-        </CardContent>
-      </Card>
-
-      <Card className="mt-6">
-        <CardHeader>
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle>Notifications</CardTitle>
-            <Badge variant="info">Latest 5</Badge>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2 text-sm">
-          {notes.slice(0, 5).map((n) => (
-            <li key={n.id} className="border-b pb-2">
-              <div className="font-medium">{n.title}</div>
-              <div className="text-neutral-600">{n.message}</div>
-            </li>
-          ))}
-          {notes.length === 0 ? <li className="text-neutral-500">No notifications</li> : null}
-          </ul>
         </CardContent>
       </Card>
     </main>

@@ -1,5 +1,6 @@
- "use client";
+"use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "./ui/cn";
 
@@ -20,18 +21,21 @@ export default function AdminNav() {
   return (
     <nav className="mb-8">
       <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/85 shadow-[var(--shadow-soft)] backdrop-blur-sm">
-        <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 px-5 py-5 text-white">
+        <div className="flex flex-col gap-4 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-xs uppercase tracking-[0.2em] text-blue-100/80">Admin Portal</div>
             <div className="mt-1 font-semibold text-lg">Society Subscription</div>
           </div>
-          <div className="hidden rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-blue-50/90 sm:block">Secure admin controls</div>
+          <div className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-blue-50/90">
+            Secure admin controls
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2 px-3 py-3">
+        <div className="overflow-x-auto px-3 py-3">
+          <div className="flex min-w-max gap-2">
           {links.map((l) => {
             const active = pathname === l.href;
             return (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 className={cn(
@@ -42,9 +46,10 @@ export default function AdminNav() {
                 )}
               >
                 {l.label}
-              </a>
+              </Link>
             );
           })}
+          </div>
         </div>
       </div>
     </nav>
