@@ -7,6 +7,7 @@ import Badge from "../../../components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
+import { getAuthToken } from "../../../services/cookies";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
 function currency(value) {
@@ -54,7 +55,7 @@ export default function AdminMonthlyRecords() {
   async function downloadPDF() {
     if (!month || !year) return;
     try {
-      const token = localStorage.getItem("token");
+      const token = getAuthToken();
       const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
       const response = await fetch(`${base}/api/admin/monthly-records/${month}/${year}/pdf`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {}

@@ -2,22 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { clearAuthCookies, getAuthToken, getAuthUser } from "./cookies";
 
 export function useAuthGuard(role) {
   const router = useRouter();
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    const rawUser = localStorage.getItem("user");
-    let parsed = null;
-    try {
-      parsed = rawUser ? JSON.parse(rawUser) : null;
-    } catch {
-      localStorage.removeItem("user");
-    }
+    const token = getAuthToken();
+    const parsed = getAuthUser();
 
     if (!token || !parsed) {
+      clearAuthCookies();
       router.push(role === "admin" ? "/admin/login" : "/login");
       return;
     }

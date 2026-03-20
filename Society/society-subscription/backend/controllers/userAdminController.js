@@ -2,16 +2,55 @@ const bcrypt = require("bcryptjs");
 const pool = require("../config/db");
 const { upsertResidentAssignment, normalizeDate } = require("../services/history");
 
+function normalizeName(name) {
+  return String(name || "").trim().replace(/\s+/g, " ");
+}
+
+function normalizeEmail(email) {
+  return String(email || "").trim().toLowerCase();
+}
+
+function normalizePhone(phone) {
+  return String(phone || "").replace(/\D/g, "").slice(0, 10);
+}
+
+function validateResidentInput({ name, email, phone }) {
+  const normalizedName = normalizeName(name);
+  const normalizedEmail = normalizeEmail(email);
+  const normalizedPhone = normalizePhone(phone);
+
+  if (!/^[A-Za-z ]+$/.test(normalizedName)) {
+    return "Name must contain letters only";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    return "Enter a valid email address";
+  }
+  if (phone !== undefined && normalizedPhone.length !== 10) {
+    return "Phone must be exactly 10 digits";
+  }
+
+  return null;
+}
+
 async function createResident(req, res) {
   const { name, email, phone, password, flat_id, resident_start_date, assignment_reason } = req.body;
   if (!name || !email || !password) {
     return res.status(400).json({ error: "Missing fields" });
   }
 
+  const validationError = validateResidentInput({ name, email, phone });
+  if (validationError) {
+    return res.status(400).json({ error: validationError });
+  }
+
+  const normalizedName = normalizeName(name);
+  const normalizedEmail = normalizeEmail(email);
+  const normalizedPhone = normalizePhone(phone);
+
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-const existing = await client.query("SELECT id FROM users WHERE email = $1", [email]);
+const existing = await client.query("SELECT id FROM users WHERE email = $1", [normalizedEmail]);
 
     if (existing.rows[0]) {
       await client.query("ROLLBACK");
@@ -30,7 +69,7 @@ const check = await client.query("SELECT id FROM users WHERE flat_id = $1", [fla
 
     const result = await client.query(
       "INSERT INTO users (name, email, password, role, phone, flat_id) VALUES ($1,$2,$3,'resident',$4,$5) RETURNING id, name, email, role, phone, flat_id",
-      [name, email, hash, phone || null, flat_id || null]
+      [normalizedName, normalizedEmail, hash, normalizedPhone || null, flat_id || null]
     );
 
     if (flat_id) {

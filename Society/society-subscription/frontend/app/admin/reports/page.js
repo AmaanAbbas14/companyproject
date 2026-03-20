@@ -5,6 +5,7 @@ import AdminNav from "../../../components/AdminNav";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
+import { getAuthToken } from "../../../services/cookies";
 import { useAuthGuard } from "../../../services/useAuthGuard";
 
 export default function AdminReports() {
@@ -39,7 +40,7 @@ export default function AdminReports() {
 
   async function download(path, filename) {
     try {
-      const token = localStorage.getItem("token");
+      const token = getAuthToken();
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}${path}`, {
         headers: { Authorization: `Bearer ${token}` }
       });

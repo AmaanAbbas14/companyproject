@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiRequest } from "../../services/api";
+import { setAuthCookies } from "../../services/cookies";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
@@ -22,8 +23,7 @@ export default function UserLogin() {
         method: "POST",
         body: JSON.stringify({ email, password })
       });
-      localStorage.setItem("token", res.token);
-      localStorage.setItem("user", JSON.stringify(res.user));
+      setAuthCookies(res.token, res.user);
       router.push("/dashboard");
     } catch (err) {
       setError("Invalid user credentials");
@@ -36,6 +36,11 @@ export default function UserLogin() {
         <div className="max-w-xl">
           <div className="inline-flex rounded-full border border-emerald-200/80 bg-white/80 px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-emerald-700 shadow-sm">
             Resident Access
+          </div>
+          <div className="mt-4">
+            <Link href="/">
+              <Button variant="outline">Back to Home</Button>
+            </Link>
           </div>
           <h1 className="mt-6 text-5xl font-bold tracking-tight text-neutral-900">View bills, pay dues, and keep your records in one place.</h1>
           <p className="mt-5 text-lg leading-8 text-neutral-600">

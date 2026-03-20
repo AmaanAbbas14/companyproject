@@ -12,6 +12,8 @@ import { useAuthGuard } from "../../../services/useAuthGuard";
 import { FLAT_TYPE_OPTIONS } from "../../../constants/flatTypes";
 
 const DEFAULT_RESIDENT_PASSWORD = "pass123";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_REGEX = /^[A-Za-z ]+$/;
 
 const emptyForm = {
   id: null,
@@ -117,19 +119,46 @@ export default function AdminFlats() {
   const [residentMsg, setResidentMsg] = useState("");
 
   function onResidentChange(e) {
-    setResidentForm({ ...residentForm, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === "phone") {
+      setResidentForm({ ...residentForm, phone: value.replace(/\D/g, "").slice(0, 10) });
+      return;
+    }
+
+    setResidentForm({ ...residentForm, [name]: value });
   }
 
   async function createResident(e) {
     e.preventDefault();
     setResidentMsg("");
+
+    const trimmedName = residentForm.name.trim().replace(/\s+/g, " ");
+    const normalizedEmail = residentForm.email.trim().toLowerCase();
+    const normalizedPhone = residentForm.phone.replace(/\D/g, "").slice(0, 10);
+
+    if (!NAME_REGEX.test(trimmedName)) {
+      setResidentMsg("Name must contain letters only");
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+      setResidentMsg("Enter a valid email address");
+      return;
+    }
+
+    if (normalizedPhone.length !== 10) {
+      setResidentMsg("Phone must be exactly 10 digits");
+      return;
+    }
+
     try {
       await apiRequestAuth("/api/admin/users", {
         method: "POST",
         body: JSON.stringify({
-          name: residentForm.name,
-          email: residentForm.email,
-          phone: residentForm.phone,
+          name: trimmedName,
+          email: normalizedEmail,
+          phone: normalizedPhone,
           password: DEFAULT_RESIDENT_PASSWORD
         })
       });
@@ -185,7 +214,7 @@ export default function AdminFlats() {
               </p>
               <div className="sm:col-span-2 flex gap-2 justify-end">
                 <Button type="button" variant="outline" onClick={() => { setShowModal(false); setForm(emptyForm); }}>Cancel</Button>
-                <Button disabled={loading}>
+                <Button type="submit" disabled={loading}>
                   {form.id ? "Update Flat" : "Add Flat"}
                 </Button>
               </div>
@@ -266,12 +295,12 @@ export default function AdminFlats() {
         <CardContent>
         <form onSubmit={createResident} className="mt-4 grid gap-3 sm:grid-cols-2">
           <Input name="name" placeholder="Name" value={residentForm.name} onChange={onResidentChange} />
-          <Input name="email" placeholder="Email" value={residentForm.email} onChange={onResidentChange} />
-          <Input name="phone" placeholder="Phone" value={residentForm.phone} onChange={onResidentChange} />
+          <Input name="email" type="email" placeholder="Email" value={residentForm.email} onChange={onResidentChange} />
+          <Input name="phone" inputMode="numeric" maxLength={10} placeholder="Phone" value={residentForm.phone} onChange={onResidentChange} />
           <div className="sm:col-span-2 text-sm text-neutral-600">
             Default password: <span className="font-mono">{DEFAULT_RESIDENT_PASSWORD}</span>
           </div>
-          <Button className="sm:col-span-2 sm:w-fit" variant="success">Create Resident</Button>
+          <Button className="sm:col-span-2 sm:w-fit" variant="success" type="submit">Create Resident</Button>
         </form>
         {residentMsg ? <p className="text-sm mt-2">{residentMsg}</p> : null}
         </CardContent>

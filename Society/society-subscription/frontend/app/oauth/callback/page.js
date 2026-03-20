@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { setAuthCookies } from "../../../services/cookies";
 
 function decodeJwt(token) {
   try {
@@ -36,8 +37,7 @@ function OAuthCallbackContent() {
       return;
     }
 
-    localStorage.setItem("token", token);
-    localStorage.setItem("user", JSON.stringify(user));
+    setAuthCookies(token, user);
 
     if (user.role === "admin") {
       router.push("/admin/dashboard");

@@ -1,3 +1,5 @@
+import { getAuthToken } from "./cookies";
+
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 async function readResponse(res) {
@@ -26,7 +28,7 @@ export async function apiRequest(path, options = {}) {
 }
 
 export async function apiRequestAuth(path, options = {}) {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  const token = typeof window !== "undefined" ? getAuthToken() : null;
   const headers = {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),

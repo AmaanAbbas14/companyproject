@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import UserNav from "../../components/UserNav";
+import { clearAuthCookies, updateAuthUser } from "../../services/cookies";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
@@ -35,7 +36,7 @@ export default function UserProfile() {
         method: "PUT",
         body: JSON.stringify(form)
       });
-      localStorage.setItem("user", JSON.stringify(res));
+      updateAuthUser(res);
       setMessage("Profile updated");
     } catch (err) {
       setMessage("Update failed");
@@ -117,7 +118,7 @@ export default function UserProfile() {
               <Button
                 variant="outline"
                 onClick={() => {
-                  localStorage.clear();
+                  clearAuthCookies();
                   router.push("/");
                 }}
               >

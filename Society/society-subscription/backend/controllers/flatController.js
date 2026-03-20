@@ -53,6 +53,43 @@ function normalizeFlatType(flatType) {
   return String(flatType || "").trim();
 }
 
+function normalizeOwnerName(ownerName) {
+  return String(ownerName || "").trim().replace(/\s+/g, " ");
+}
+
+function normalizeOwnerEmail(email) {
+  return String(email || "").trim().toLowerCase();
+}
+
+function normalizeOwnerPhone(phone) {
+  return String(phone || "").replace(/\D/g, "").slice(0, 10);
+}
+
+function validateOwnerFields({ owner_name, email, phone }) {
+  if (owner_name !== undefined) {
+    const normalizedName = normalizeOwnerName(owner_name);
+    if (normalizedName && !/^[A-Za-z ]+$/.test(normalizedName)) {
+      return "Owner name must contain letters only";
+    }
+  }
+
+  if (email !== undefined) {
+    const normalizedEmail = normalizeOwnerEmail(email);
+    if (normalizedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return "Enter a valid email address";
+    }
+  }
+
+  if (phone !== undefined) {
+    const normalizedPhone = normalizeOwnerPhone(phone);
+    if (normalizedPhone && normalizedPhone.length !== 10) {
+      return "Phone must be exactly 10 digits";
+    }
+  }
+
+  return null;
+}
+
 function validateFlatType(flatType) {
   const normalized = normalizeFlatType(flatType);
   if (!normalized) {
@@ -108,10 +145,20 @@ async function createFlat(req, res) {
   if (!normalizedFlatNumber || !normalizedFlatType) {
     return res.status(400).json({ error: "flat_number and flat_type are required" });
   }
+
+  const ownerValidationError = validateOwnerFields({ owner_name, email, phone });
+  if (ownerValidationError) {
+    return res.status(400).json({ error: ownerValidationError });
+  }
+
   const flatTypeError = validateFlatType(normalizedFlatType);
   if (flatTypeError) {
     return res.status(400).json({ error: flatTypeError });
   }
+
+  const normalizedOwnerName = owner_name !== undefined ? normalizeOwnerName(owner_name) : null;
+  const normalizedEmail = email !== undefined ? normalizeOwnerEmail(email) : null;
+  const normalizedPhone = phone !== undefined ? normalizeOwnerPhone(phone) : null;
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -130,7 +177,7 @@ async function createFlat(req, res) {
 
     const result = await client.query(
       "INSERT INTO flats (flat_number, owner_name, email, phone, flat_type, society_id) VALUES ($1,$2,$3,$4,$5,$6) RETURNING *",
-      [normalizedFlatNumber, owner_name || null, email || null, phone || null, normalizedFlatType, society_id || null]
+      [normalizedFlatNumber, normalizedOwnerName || null, normalizedEmail || null, normalizedPhone || null, normalizedFlatType, society_id || null]
     );
     const flat = result.rows[0];
 
@@ -262,6 +309,12 @@ async function updateFlat(req, res) {
       return res.status(400).json({ error: "flat_type is required" });
     }
 
+    const ownerValidationError = validateOwnerFields({ owner_name, email, phone });
+    if (ownerValidationError) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ error: ownerValidationError });
+    }
+
     const duplicateFlat = await findActiveFlatByNumber(client, nextFlatNumber, req.params.id);
     if (duplicateFlat) {
       await client.query("ROLLBACK");
@@ -300,9 +353,9 @@ async function updateFlat(req, res) {
        RETURNING *`,
       [
       nextFlatNumber,
-      owner_name || current.owner_name,
-      email || current.email,
-      phone || current.phone,
+      owner_name !== undefined ? (normalizeOwnerName(owner_name) || null) : current.owner_name,
+      email !== undefined ? (normalizeOwnerEmail(email) || null) : current.email,
+      phone !== undefined ? (normalizeOwnerPhone(phone) || null) : current.phone,
       normalizeFlatType(flat_type) || current.flat_type,
       society_id !== undefined ? society_id : current.society_id,
       req.params.id

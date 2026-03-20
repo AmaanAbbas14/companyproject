@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import AdminNav from "../../../components/AdminNav";
+import { clearAuthCookies, updateAuthUser } from "../../../services/cookies";
 import Button from "../../../components/ui/Button";
 import Input from "../../../components/ui/Input";
 import Badge from "../../../components/ui/Badge";
@@ -51,7 +52,7 @@ export default function AdminProfile() {
         method: "PUT",
         body: JSON.stringify(form)
       });
-      localStorage.setItem("user", JSON.stringify(res));
+      updateAuthUser(res);
       setMessage("Profile updated");
     } catch (err) {
       setMessage("Update failed");
@@ -82,7 +83,7 @@ export default function AdminProfile() {
       });
       setUsers((current) => current.map((item) => (item.id === updated.id ? updated : item)));
       if (user && user.id === updated.id) {
-        localStorage.setItem("user", JSON.stringify({ ...user, role: updated.role }));
+        updateAuthUser({ ...user, role: updated.role });
       }
       setRoleMsg(`Updated ${updated.email} to ${updated.role}`);
     } catch (err) {
@@ -143,7 +144,7 @@ export default function AdminProfile() {
               <Button
                 variant="outline"
                 onClick={() => {
-                  localStorage.clear();
+                  clearAuthCookies();
                   router.push("/");
                 }}
               >

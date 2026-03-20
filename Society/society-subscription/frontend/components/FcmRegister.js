@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { registerFcmToken } from "../services/fcm";
 import { apiRequestAuth } from "../services/api";
+import { getFcmTokenCookie, setFcmTokenCookie } from "../services/cookies";
 import Button from "./ui/Button";
 import Badge from "./ui/Badge";
 import { Card, CardContent } from "./ui/Card";
@@ -23,7 +24,7 @@ export default function FcmRegister() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const existing = localStorage.getItem("fcm_token");
+    const existing = getFcmTokenCookie();
     if (existing) {
       setSavedToken(existing);
     }
@@ -51,7 +52,7 @@ export default function FcmRegister() {
         method: "POST",
         body: JSON.stringify({ token })
       });
-      localStorage.setItem("fcm_token", token);
+      setFcmTokenCookie(token);
       setSavedToken(token);
       setPermission(readPermission());
       setStatus("Notifications enabled and token saved");
