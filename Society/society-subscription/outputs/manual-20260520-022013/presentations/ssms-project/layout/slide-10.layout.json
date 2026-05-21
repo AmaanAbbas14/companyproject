@@ -1,0 +1,745 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/7q67fj",
+    "id": "7q67fj",
+    "slide": 10,
+    "layoutId": "7e74e689-2093-4152-86a1-9201dec9e905",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+    "masterLayoutName": "Master",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Aptos",
+      "Aptos Display"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7e74e689-2093-4152-86a1-9201dec9e905",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bi9s36hc",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF5FA",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/032lszqt",
+      "id": "2",
+      "bbox": [
+        0,
+        0,
+        1280,
+        56
+      ],
+      "geometry": "rect",
+      "fillColor": "#0B1020",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tovahoza",
+      "id": "3",
+      "bbox": [
+        36,
+        14,
+        500,
+        26
+      ],
+      "geometry": "rect",
+      "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "textPreview": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#C7D2FE",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i9s36hcr",
+      "id": "4",
+      "bbox": [
+        36,
+        82,
+        840,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Sequence flow: admin login and secure request handling",
+      "textPreview": "Sequence flow: admin login and secure request handling",
+      "resolvedFontSize": 30,
+      "resolvedTextStyle": {
+        "fontSize": 30,
+        "typeface": "Aptos Display",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Sequence flow: admin login and secure request handling"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Sequence flow: admin login and secure request handling",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Sequence flow: admin login and secure request handling",
+              "fontSize": 30,
+              "typeface": "Aptos Display",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bulwval8",
+      "id": "5",
+      "bbox": [
+        36,
+        148,
+        150,
+        4
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0fepkzup",
+      "id": "6",
+      "bbox": [
+        1010,
+        18,
+        230,
+        22
+      ],
+      "geometry": "rect",
+      "text": "MCA Major Project Presentation",
+      "textPreview": "MCA Major Project Presentation",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MCA Major Project Presentation"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MCA Major Project Presentation",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MCA Major Project Presentation",
+              "fontSize": 14,
+              "typeface": "Aptos",
+              "color": "#CBD5E1"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p0bi9s36",
+      "id": "7",
+      "bbox": [
+        1010,
+        682,
+        230,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Syed Amaan Abbas",
+      "textPreview": "Syed Amaan Abbas",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Syed Amaan Abbas"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Syed Amaan Abbas",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Syed Amaan Abbas",
+              "fontSize": 12,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/j6tovaho",
+      "id": "8",
+      "bbox": [
+        48,
+        190,
+        720,
+        450
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "39afeb8b-aa44-411d-ab9a-9f3478c4e022",
+        "contentType": "image/png",
+        "byteLength": 60464
+      }
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/byhgn29g",
+      "id": "9",
+      "bbox": [
+        804,
+        204,
+        410,
+        422
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D7E0EA",
+      "lineWidth": 1
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ra5gbq1o",
+      "id": "10",
+      "bbox": [
+        822,
+        220,
+        374,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Flow summary",
+      "textPreview": "Flow summary",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Flow summary"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Flow summary",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Flow summary",
+              "fontSize": 22,
+              "typeface": "Aptos",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2p8nqxs7",
+      "id": "11",
+      "bbox": [
+        830,
+        282,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9gr2p8nq",
+      "id": "12",
+      "bbox": [
+        854,
+        274,
+        340,
+        58
+      ],
+      "geometry": "rect",
+      "text": "Admin opens the login page and submits credentials",
+      "textPreview": "Admin opens the login page and submits credentials",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Admin opens the login page and submits"
+          },
+          {
+            "index": 2,
+            "text": "credentials"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Admin opens the login page and submits credentials",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Admin opens the login page and submits credentials",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gvy90je9",
+      "id": "13",
+      "bbox": [
+        830,
+        340,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/r2p8nqxs",
+      "id": "14",
+      "bbox": [
+        854,
+        332,
+        340,
+        58
+      ],
+      "geometry": "rect",
+      "text": "Frontend calls the Express API login endpoint",
+      "textPreview": "Frontend calls the Express API login endpoint",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Frontend calls the Express API login"
+          },
+          {
+            "index": 2,
+            "text": "endpoint"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Frontend calls the Express API login endpoint",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Frontend calls the Express API login endpoint",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2hwfyxob",
+      "id": "15",
+      "bbox": [
+        830,
+        398,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/94fu18jq",
+      "id": "16",
+      "bbox": [
+        854,
+        390,
+        340,
+        58
+      ],
+      "geometry": "rect",
+      "text": "Backend validates the user against PostgreSQL",
+      "textPreview": "Backend validates the user against PostgreSQL",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Backend validates the user against"
+          },
+          {
+            "index": 2,
+            "text": "PostgreSQL"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Backend validates the user against PostgreSQL",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Backend validates the user against PostgreSQL",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kjm1cfa9",
+      "id": "17",
+      "bbox": [
+        830,
+        456,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rqd4vmtw",
+      "id": "18",
+      "bbox": [
+        854,
+        448,
+        340,
+        58
+      ],
+      "geometry": "rect",
+      "text": "JWT is signed and returned after successful verification",
+      "textPreview": "JWT is signed and returned after successful verification",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "JWT is signed and returned after"
+          },
+          {
+            "index": 2,
+            "text": "successful verification"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "JWT is signed and returned after successful verification",
+          "runs": [
+            {
+              "index": 1,
+              "text": "JWT is signed and returned after successful verification",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/25kb6xkf",
+      "id": "19",
+      "bbox": [
+        830,
+        514,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a5gbq1or",
+      "id": "20",
+      "bbox": [
+        854,
+        506,
+        340,
+        58
+      ],
+      "geometry": "rect",
+      "text": "Protected requests then use bearer-token authorization",
+      "textPreview": "Protected requests then use bearer-token authorization",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Protected requests then use bearer-token"
+          },
+          {
+            "index": 2,
+            "text": "authorization"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Protected requests then use bearer-token authorization",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Protected requests then use bearer-token authorization",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

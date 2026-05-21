@@ -4,6 +4,7 @@ const { signToken } = require("../services/jwt");
 const pool = require("../config/db");
 const userQueries = require("../queries/userQueries");
 const { sendEmails } = require("../services/email");
+const { renderTemplate } = require("../services/promptTemplates");
 
 async function adminLogin(req, res) {
   const { email, password } = req.body;
@@ -33,6 +34,54 @@ async function userLogin(req, res) {
 
   const token = signToken(user);
   res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role, phone: user.phone, flat_id: user.flat_id } });
+}
+
+function normalizeName(name) {
+  return String(name || "").trim().replace(/\s+/g, " ");
+}
+
+function normalizeEmail(email) {
+  return String(email || "").trim().toLowerCase();
+}
+
+function normalizePhone(phone) {
+  return String(phone || "").replace(/\D/g, "").slice(0, 10);
+}
+
+async function userSignup(req, res) {
+  const { name, email, phone, password } = req.body;
+  const normalizedName = normalizeName(name);
+  const normalizedEmail = normalizeEmail(email);
+  const normalizedPhone = normalizePhone(phone);
+
+  if (!normalizedName || !normalizedEmail || !password) {
+    return res.status(400).json({ error: "Name, email, and password are required" });
+  }
+  if (!/^[A-Za-z ]+$/.test(normalizedName)) {
+    return res.status(400).json({ error: "Name must contain letters only" });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    return res.status(400).json({ error: "Enter a valid email address" });
+  }
+  if (normalizedPhone && normalizedPhone.length !== 10) {
+    return res.status(400).json({ error: "Phone must be exactly 10 digits" });
+  }
+
+  const existing = await pool.query("SELECT id FROM users WHERE email = $1", [normalizedEmail]);
+  if (existing.rows[0]) {
+    return res.status(409).json({ error: "Email already exists" });
+  }
+
+  const hash = await bcrypt.hash(password, 10);
+  const created = await pool.query(
+    `INSERT INTO users (name, email, password, role, phone)
+     VALUES ($1, $2, $3, 'resident', $4)
+     RETURNING id, name, email, role, phone, flat_id`,
+    [normalizedName, normalizedEmail, hash, normalizedPhone || null]
+  );
+
+  const token = signToken(created.rows[0]);
+  res.status(201).json({ token, user: created.rows[0] });
 }
 
 function frontendBase() {
@@ -67,12 +116,13 @@ async function forgotPassword(req, res) {
   );
 
   const resetLink = `${frontendBase()}${resetPathForRole(role)}?token=${encodeURIComponent(token)}`;
+  const emailTemplate = renderTemplate("auth", "password_reset", {
+    role_label: role === "admin" ? "Admin" : "Resident",
+    reset_link: resetLink
+  });
   const emailResult = await sendEmails(
     [{ email: user.email }],
-    {
-      title: `${role === "admin" ? "Admin" : "Resident"} password reset`,
-      message: `Open this link to reset your password: ${resetLink}`
-    }
+    emailTemplate
   );
 
   const response = {
@@ -114,4 +164,4 @@ async function resetPassword(req, res) {
   res.json({ updated: true, role: user.role });
 }
 
-module.exports = { adminLogin, userLogin, forgotPassword, resetPassword };
+module.exports = { adminLogin, userLogin, userSignup, forgotPassword, resetPassword };

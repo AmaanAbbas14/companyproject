@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import UserNav from "../../components/UserNav";
+import PageIntro from "../../components/PageIntro";
 import Badge from "../../components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
 import { Table, TBody, TD, TH, THead, TR } from "../../components/ui/Table";
@@ -42,38 +43,43 @@ export default function UserSubscriptions() {
   }, { paid: 0, pending: 0, amount: 0 });
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+    <main className="dashboard-shell mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <UserNav />
-      <h1 className="text-2xl font-semibold">Subscriptions</h1>
-      <p className="mt-2 text-sm text-neutral-600">
-        Full monthly subscription history with amount, payment status, payment mode, and receipt access.
-      </p>
+      <PageIntro
+        eyebrow="Billing History"
+        title="Review every bill, payment status, and receipt in one timeline."
+        description="Track paid and pending months, open bill details, and jump straight into payment when a month is still outstanding."
+        badge={`${records.length} total records`}
+      />
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Card>
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
           <CardContent className="py-5">
-          <div className="text-xs text-neutral-500">Total Bills</div>
-          <div className="mt-1 text-xl font-semibold">{records.length}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Total Bills</div>
+          <div className="mt-2 text-2xl font-semibold text-slate-950 dark:text-slate-100">{records.length}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
           <CardContent className="py-5">
-          <div className="text-xs text-neutral-500">Paid / Pending</div>
-          <div className="mt-1 text-xl font-semibold">{totals.paid} / {totals.pending}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Paid / Pending</div>
+          <div className="mt-2 text-2xl font-semibold text-slate-950 dark:text-slate-100">{totals.paid} / {totals.pending}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
           <CardContent className="py-5">
-          <div className="text-xs text-neutral-500">Total Billed Amount</div>
-          <div className="mt-1 text-xl font-semibold">{currency(totals.amount)}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Total Billed Amount</div>
+          <div className="mt-2 text-2xl font-semibold text-slate-950 dark:text-slate-100">{currency(totals.amount)}</div>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>Subscription Records</CardTitle>
+      <Card className="mt-6 glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
+        <CardHeader className="border-white/40 dark:border-slate-700/60">
+          <div>
+            <CardTitle>Subscription Records</CardTitle>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Month-wise view of amount, status, mode, and next action.</p>
+          </div>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
@@ -129,7 +135,7 @@ export default function UserSubscriptions() {
               </TR>
             ))}
             {records.length === 0 ? (
-              <TR><TD className="text-neutral-500" colSpan={6}>No records</TD></TR>
+              <TR><TD className="py-10 text-center text-slate-500 dark:text-slate-400" colSpan={6}>No records yet.</TD></TR>
             ) : null}
             </TBody>
           </Table>

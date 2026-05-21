@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import PageIntro from "../../../components/PageIntro";
 import Button from "../../../components/ui/Button";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
+import Badge from "../../../components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/Table";
 import { apiRequestAuth } from "../../../services/api";
@@ -25,6 +27,7 @@ const emptyForm = {
 export default function AdminFlats() {
   useAuthGuard("admin");
   const [flats, setFlats] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, pageSize: 10, total: 0, totalPages: 1 });
   const [form, setForm] = useState(emptyForm);
   const [showModal, setShowModal] = useState(false);
   const [error, setError] = useState("");
@@ -33,12 +36,23 @@ export default function AdminFlats() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState("flat_number");
+  const [occupancyFilter, setOccupancyFilter] = useState("all");
   const pageSize = 10;
 
   async function loadFlats() {
     try {
-      const data = await apiRequestAuth("/api/admin/flats");
-      setFlats(data);
+      const params = new URLSearchParams({
+        paginated: "true",
+        page: String(page),
+        pageSize: String(pageSize),
+        q: query,
+        sortBy,
+        sortDir: "asc",
+        occupancy: occupancyFilter
+      });
+      const data = await apiRequestAuth(`/api/admin/flats?${params.toString()}`);
+      setFlats(data.items || []);
+      setPagination(data.pagination || { page, pageSize, total: data.items?.length || 0, totalPages: 1 });
     } catch (err) {
       if (err.status === 401 || err.status === 403) return;
       setError("Failed to load flats");
@@ -46,9 +60,12 @@ export default function AdminFlats() {
   }
 
   useEffect(() => {
-    loadFlats();
     loadResidents();
   }, []);
+
+  useEffect(() => {
+    loadFlats();
+  }, [page, query, sortBy, occupancyFilter]);
 
   async function loadResidents() {
     try {
@@ -170,24 +187,53 @@ export default function AdminFlats() {
     }
   }
 
+  const linkedFlats = flats.filter((flat) => flat.user_id || flat.user_name).length;
+  const vacantFlats = Math.max(flats.length - linkedFlats, 0);
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
-      <h1 className="text-2xl font-semibold">Flats</h1>
-      <p className="mt-2 text-sm text-neutral-600">
-        Manage flat assignments, resident linking, and new resident creation from one place.
-      </p>
+      <PageIntro
+        eyebrow="Housing Directory"
+        title="Manage flats, occupancy, and resident access from one place."
+        description="Keep your unit directory clean, link residents quickly, and handle vacant vs assigned flats without jumping across pages."
+        badge={`${pagination.total} total flats`}
+        actions={(
+          <Button
+            onClick={() => {
+              setForm(emptyForm);
+              setError("");
+              setShowModal(true);
+            }}
+          >
+            Add Flat
+          </Button>
+        )}
+      />
 
-      <Button
-        className="mt-6"
-        onClick={() => {
-          setForm(emptyForm);
-          setError("");
-          setShowModal(true);
-        }}
-      >
-        Add Flat
-      </Button>
+      <section className="mt-6 grid gap-4 md:grid-cols-3">
+        <Card className="glass-panel border-white/50 bg-white/80">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Assigned</div>
+            <div className="mt-3 text-3xl font-semibold text-slate-950 dark:text-slate-50">{linkedFlats}</div>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">Flats linked with an active resident account.</p>
+          </CardContent>
+        </Card>
+        <Card className="glass-panel border-white/50 bg-white/80">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Vacant</div>
+            <div className="mt-3 text-3xl font-semibold text-slate-950 dark:text-slate-50">{vacantFlats}</div>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">Units available for new assignments or onboarding.</p>
+          </CardContent>
+        </Card>
+        <Card className="glass-panel border-white/50 bg-white/80">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Resident Pool</div>
+            <div className="mt-3 text-3xl font-semibold text-slate-950 dark:text-slate-50">{residents.length}</div>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">Residents available for assignment and account access.</p>
+          </CardContent>
+        </Card>
+      </section>
 
       {showModal ? (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/40 p-4">
@@ -222,87 +268,120 @@ export default function AdminFlats() {
           </div>
         </div>
       ) : null}
-      {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Input className="w-full sm:max-w-xs" placeholder="Search flat or owner" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} />
-        <Select className="w-full sm:max-w-xs" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="flat_number">Sort by Flat</option>
-          <option value="owner_name">Sort by Owner</option>
-        </Select>
-      </div>
-
-      <Card className="mt-4">
-        <CardHeader>
-          <CardTitle>Flat Directory</CardTitle>
+      <Card className="mt-8 glass-panel border-white/50 bg-white/80">
+        <CardHeader className="border-white/50">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <CardTitle>Flat Directory</CardTitle>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">Search, sort, and maintain assigned or vacant units.</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Input
+                className="w-full sm:w-72"
+                placeholder="Search flat or owner"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <Select className="w-full sm:w-48" value={occupancyFilter} onChange={(e) => {
+                setOccupancyFilter(e.target.value);
+                setPage(1);
+              }}>
+                <option value="all">All Occupancy</option>
+                <option value="assigned">Assigned</option>
+                <option value="vacant">Vacant</option>
+              </Select>
+              <Select className="w-full sm:w-48" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                <option value="flat_number">Sort by Flat</option>
+                <option value="owner_name">Sort by Owner</option>
+                <option value="flat_type">Sort by Type</option>
+                <option value="user_name">Sort by Resident</option>
+              </Select>
+            </div>
+          </div>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
             <THead>
-            <tr>
-              <TH>Flat</TH>
-              <TH>Owner</TH>
-              <TH>Email</TH>
-              <TH>Phone</TH>
-              <TH>Type</TH>
-              <TH>Assigned Resident</TH>
-              <TH>Actions</TH>
-            </tr>
+              <tr>
+                <TH>Flat</TH>
+                <TH>Owner</TH>
+                <TH>Email</TH>
+                <TH>Phone</TH>
+                <TH>Type</TH>
+                <TH>Assigned Resident</TH>
+                <TH className="text-right">Actions</TH>
+              </tr>
             </THead>
             <TBody>
-            {flats
-              .filter((f) => {
-                const q = query.toLowerCase();
-                return !q || String(f.flat_number || "").toLowerCase().includes(q) || String(f.owner_name || f.user_name || "").toLowerCase().includes(q);
-              })
-              .sort((a, b) => {
-                const av = String(a[sortBy] || "").toLowerCase();
-                const bv = String(b[sortBy] || "").toLowerCase();
-                return av.localeCompare(bv);
-              })
-              .slice((page - 1) * pageSize, page * pageSize)
-              .map((f) => (
-              <TR key={f.id}>
-                <TD>{f.flat_number}</TD>
-                <TD>{f.owner_name || f.user_name || "-"}</TD>
-                <TD>{f.email || f.user_email || "-"}</TD>
-                <TD>{f.phone || "-"}</TD>
-                <TD>{f.flat_type}</TD>
-                <TD>{f.user_name || "-"}</TD>
-                <TD className="space-x-3">
-                  <button className="text-blue-700" onClick={() => onEdit(f)}>Edit</button>
-                  <button className="text-red-600" onClick={() => onDelete(f.id)}>Deactivate</button>
-                </TD>
-              </TR>
-            ))}
-            {flats.length === 0 ? (
-              <TR><TD className="text-neutral-500" colSpan={7}>No flats found</TD></TR>
-            ) : null}
+              {flats.map((f) => (
+                <TR key={f.id}>
+                  <TD className="font-semibold text-slate-950 dark:text-slate-50">{f.flat_number}</TD>
+                  <TD>{f.owner_name || f.user_name || "-"}</TD>
+                  <TD>{f.email || f.user_email || "-"}</TD>
+                  <TD>{f.phone || "-"}</TD>
+                  <TD>
+                    <Badge variant="info">{f.flat_type || "Unknown"}</Badge>
+                  </TD>
+                  <TD>
+                    {f.user_name ? <Badge variant="success">{f.user_name}</Badge> : <Badge variant="warning">Unassigned</Badge>}
+                  </TD>
+                  <TD className="text-right">
+                    <div className="flex justify-end gap-2">
+                      <Button size="sm" variant="ghost" onClick={() => onEdit(f)}>Edit</Button>
+                      <Button size="sm" variant="danger" onClick={() => onDelete(f.id)}>Deactivate</Button>
+                    </div>
+                  </TD>
+                </TR>
+              ))}
+              {flats.length === 0 ? (
+                <TR>
+                  <TD className="py-10 text-center text-slate-500" colSpan={7}>
+                    No flats matched your search yet.
+                  </TD>
+                </TR>
+              ) : null}
             </TBody>
           </Table>
         </CardContent>
       </Card>
 
-      <div className="mt-3 flex gap-2">
-        <Button size="sm" variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</Button>
-        <Button size="sm" variant="outline" disabled={page * pageSize >= flats.length} onClick={() => setPage(page + 1)}>Next</Button>
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <p className="text-sm text-slate-500">
+          Showing {pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.pageSize + 1}-
+          {Math.min(pagination.page * pagination.pageSize, pagination.total)} of {pagination.total}
+        </p>
+        <div className="flex gap-2">
+        <Button size="sm" variant="outline" disabled={pagination.page <= 1} onClick={() => setPage((current) => current - 1)}>Prev</Button>
+        <Button size="sm" variant="outline" disabled={pagination.page >= pagination.totalPages} onClick={() => setPage((current) => current + 1)}>Next</Button>
+        </div>
       </div>
 
-      <Card className="mt-10">
-        <CardHeader>
-          <CardTitle>Create Resident User</CardTitle>
+      <Card className="mt-10 glass-panel border-white/50 bg-white/80">
+        <CardHeader className="border-white/50">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <CardTitle>Create Resident User</CardTitle>
+              <p className="mt-1 text-sm text-slate-500">Add a resident profile first, then assign it to any vacant flat.</p>
+            </div>
+            <Badge variant="neutral">Default password flow</Badge>
+          </div>
         </CardHeader>
         <CardContent>
-        <form onSubmit={createResident} className="mt-4 grid gap-3 sm:grid-cols-2">
+        <form onSubmit={createResident} className="grid gap-3 sm:grid-cols-2">
           <Input name="name" placeholder="Name" value={residentForm.name} onChange={onResidentChange} />
           <Input name="email" type="email" placeholder="Email" value={residentForm.email} onChange={onResidentChange} />
           <Input name="phone" inputMode="numeric" maxLength={10} placeholder="Phone" value={residentForm.phone} onChange={onResidentChange} />
-          <div className="sm:col-span-2 text-sm text-neutral-600">
+          <div className="sm:col-span-2 text-sm text-slate-600">
             Default password: <span className="font-mono">{DEFAULT_RESIDENT_PASSWORD}</span>
           </div>
           <Button className="sm:col-span-2 sm:w-fit" variant="success" type="submit">Create Resident</Button>
         </form>
-        {residentMsg ? <p className="text-sm mt-2">{residentMsg}</p> : null}
+        {residentMsg ? <p className="mt-3 text-sm text-slate-600">{residentMsg}</p> : null}
         </CardContent>
       </Card>
     </main>

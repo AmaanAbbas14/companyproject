@@ -6,6 +6,9 @@ function errorHandler(err, req, res, next) {
   if (err.code === "23514") {
     return res.status(400).json({ error: "Invalid data" });
   }
+  if (Number.isInteger(err.status) && err.status >= 400 && err.status < 600) {
+    return res.status(err.status).json({ error: err.message || "Request failed" });
+  }
   res.status(500).json({ error: "Internal Server Error" });
 }
 

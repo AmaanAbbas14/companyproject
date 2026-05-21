@@ -2,12 +2,47 @@ const pool = require("../config/db");
 const notificationQueries = require("../queries/notificationQueries");
 const { sendToTokens } = require("../services/fcm");
 const { sendEmails } = require("../services/email");
+const { generateNotificationDraft: generateDraftWithAI } = require("../services/openai");
+const { compareValues, paginateItems, parseListingParams } = require("../services/listing");
 
 async function listNotifications(req, res) {
   const result = req.user?.role === "admin"
     ? await pool.query(notificationQueries.listAdminNotifications)
     : await pool.query(notificationQueries.listResidentNotifications, [req.user.id]);
-  res.json(result.rows);
+  const { paginated, page, pageSize, q, sortBy, sortDir } = parseListingParams(req.query);
+
+  if (!paginated || req.user?.role !== "admin") {
+    return res.json(result.rows);
+  }
+
+  const audienceType = String(req.query.audienceType || "all").toLowerCase();
+  const allowedSorts = new Set(["title", "created_at", "audience_type"]);
+  const activeSort = allowedSorts.has(sortBy) ? sortBy : "created_at";
+  const normalizedQuery = q.toLowerCase();
+
+  const filtered = result.rows
+    .filter((row) => {
+      const matchesQuery = !normalizedQuery || [
+        row.title,
+        row.message,
+        row.audience_type
+      ].some((value) => String(value || "").toLowerCase().includes(normalizedQuery));
+
+      const matchesAudience = audienceType === "all"
+        ? true
+        : audienceType === "all_residents"
+          ? row.audience_type === "all"
+        : row.audience_type === audienceType;
+
+      return matchesQuery && matchesAudience;
+    })
+    .sort((left, right) => compareValues(left[activeSort], right[activeSort], sortDir));
+
+  const payload = paginateItems(filtered, page, pageSize);
+  return res.json({
+    items: payload.items,
+    pagination: payload.pagination
+  });
 }
 
 async function createNotification(req, res) {
@@ -88,6 +123,36 @@ async function createNotification(req, res) {
   });
 }
 
+async function generateNotificationDraft(req, res) {
+  const {
+    prompt,
+    tone,
+    language,
+    audience_type,
+    recipient_user_ids
+  } = req.body;
+
+  const selectedUserIds = Array.isArray(recipient_user_ids)
+    ? recipient_user_ids.map((id) => Number(id)).filter(Boolean)
+    : [];
+
+  try {
+    const draft = await generateDraftWithAI({
+      prompt,
+      tone,
+      language,
+      audienceType: audience_type === "selected" ? "selected" : "all",
+      selectedCount: selectedUserIds.length
+    });
+
+    res.json({ draft });
+  } catch (error) {
+    res.status(error.status || 500).json({
+      error: error.message || "Failed to generate AI draft"
+    });
+  }
+}
+
 async function saveNotificationToken(req, res) {
   const { token } = req.body;
   if (!token) return res.status(400).json({ error: "Missing token" });
@@ -100,4 +165,4 @@ async function saveNotificationToken(req, res) {
   res.status(201).json({ saved: true });
 }
 
-module.exports = { listNotifications, createNotification, saveNotificationToken };
+module.exports = { listNotifications, createNotification, generateNotificationDraft, saveNotificationToken };

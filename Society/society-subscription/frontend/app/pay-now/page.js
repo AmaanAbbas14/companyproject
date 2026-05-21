@@ -3,6 +3,11 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import UserNav from "../../components/UserNav";
+import PageIntro from "../../components/PageIntro";
+import Button from "../../components/ui/Button";
+import Select from "../../components/ui/Select";
+import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
+import Badge from "../../components/ui/Badge";
 import { apiRequestAuth } from "../../services/api";
 import { useAuthGuard } from "../../services/useAuthGuard";
 
@@ -153,47 +158,94 @@ function PayNowContent() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto p-8">
+    <main className="dashboard-shell mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <UserNav />
-      <h1 className="text-2xl font-semibold">Pay Now</h1>
+      <PageIntro
+        eyebrow="Payment Gateway"
+        title="Clear pending dues through a guided payment flow."
+        description="Choose any pending month, confirm the amount, and continue into Razorpay once the gateway is ready."
+        badge={`${pending.length} pending record(s)`}
+      />
 
-      <div className="mt-6 border rounded p-4 space-y-4">
-        <p>Select a pending month to pay:</p>
-        <select
-          className="border rounded px-3 py-2"
-          value={selected ? `${selected.month}-${selected.year}` : ""}
-          onChange={(e) => {
-            const [m, y] = e.target.value.split("-");
-            const record = pending.find((r) => String(r.month) === m && String(r.year) === y);
-            setSelected(record || null);
-          }}
-        >
-          {pending.map((r) => (
-            <option key={`${r.month}-${r.year}`} value={`${r.month}-${r.year}`}>
-              {r.month}/{r.year} - ₹{r.amount}
-            </option>
-          ))}
-          {pending.length === 0 ? <option value="">No pending records</option> : null}
-        </select>
+      <section className="mt-6 grid gap-4 md:grid-cols-3">
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Pending Months</div>
+            <div className="mt-2 text-2xl font-semibold text-slate-950 dark:text-slate-100">{pending.length}</div>
+          </CardContent>
+        </Card>
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Selected Amount</div>
+            <div className="mt-2 text-2xl font-semibold text-slate-950 dark:text-slate-100">{selected ? `₹${selected.amount}` : "--"}</div>
+          </CardContent>
+        </Card>
+        <Card className="glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
+          <CardContent className="py-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Gateway</div>
+            <div className="mt-2">
+              <Badge variant={sdkReady ? "success" : "warning"}>{sdkReady ? "Ready" : "Loading"}</Badge>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
 
-        <button
-          className="bg-emerald-600 text-white rounded px-4 py-2 disabled:opacity-60"
-          onClick={handlePay}
-          disabled={!selected || loading || !sdkReady}
-        >
-          {loading ? "Starting..." : sdkReady ? "Pay with Razorpay" : "Loading payment gateway..."}
-        </button>
+      <Card className="mt-6 glass-panel border-white/50 bg-white/70 dark:bg-slate-900/70">
+        <CardHeader className="border-white/40 dark:border-slate-700/60">
+          <div className="flex items-center justify-between gap-3">
+            <CardTitle>Pay Pending Bill</CardTitle>
+            <Badge variant="info">{user?.name || "Resident"}</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-slate-600 dark:text-slate-300">Select a pending month to pay:</p>
+          <Select
+            value={selected ? `${selected.month}-${selected.year}` : ""}
+            onChange={(e) => {
+              const [m, y] = e.target.value.split("-");
+              const record = pending.find((r) => String(r.month) === m && String(r.year) === y);
+              setSelected(record || null);
+            }}
+          >
+            {pending.map((r) => (
+              <option key={`${r.month}-${r.year}`} value={`${r.month}-${r.year}`}>
+                {r.month}/{r.year} - ₹{r.amount}
+              </option>
+            ))}
+            {pending.length === 0 ? <option value="">No pending records</option> : null}
+          </Select>
 
-        {error ? <p className="text-red-600 text-sm">{error}</p> : null}
-        {sdkError ? <p className="text-red-600 text-sm">{sdkError}</p> : null}
-      </div>
+          <div className="theme-muted-block rounded-[1.25rem] p-4 text-sm">
+            {selected ? (
+              <div className="space-y-1">
+                <div className="font-semibold text-slate-950 dark:text-slate-100">Selected period: {selected.month}/{selected.year}</div>
+                <div className="text-slate-600 dark:text-slate-300">Amount due: ₹{selected.amount}</div>
+              </div>
+            ) : (
+              <div className="text-slate-600 dark:text-slate-300">No pending records available right now.</div>
+            )}
+          </div>
+
+          <Button
+            className="w-full sm:w-auto"
+            variant="success"
+            onClick={handlePay}
+            disabled={!selected || loading || !sdkReady}
+          >
+            {loading ? "Starting..." : sdkReady ? "Pay with Razorpay" : "Loading payment gateway..."}
+          </Button>
+
+          {error ? <p className="text-red-600 text-sm">{error}</p> : null}
+          {sdkError ? <p className="text-red-600 text-sm">{sdkError}</p> : null}
+        </CardContent>
+      </Card>
     </main>
   );
 }
 
 export default function PayNow() {
   return (
-    <Suspense fallback={<main className="max-w-5xl mx-auto p-8"><UserNav /><h1 className="text-2xl font-semibold">Pay Now</h1><p className="mt-6 text-sm text-neutral-500">Loading payment options...</p></main>}>
+    <Suspense fallback={<main className="dashboard-shell mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8"><UserNav /><p className="mt-6 text-sm text-slate-500 dark:text-slate-400">Loading payment options...</p></main>}>
       <PayNowContent />
     </Suspense>
   );

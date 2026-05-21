@@ -1,0 +1,16 @@
+Primary sources used:
+- /Users/amaanabbas/p/Society/society-subscription/SSMS_Dissertation_Report_Society_Project_Reference_Styled.docx
+- /Users/amaanabbas/p/Society/society-subscription/SSMS_Synopsis.docx
+
+Embedded visual sources:
+- /Users/amaanabbas/Desktop/Screenshot 2026-05-18 at 1.42.10 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.43.06 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.43.21 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.43.30 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.44.05 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.44.12 AM.png
+- /Users/amaanabbas/Downloads/Screenshot 2026-05-18 at 1.44.54 AM.png
+- /Users/amaanabbas/p/Society/society-subscription/generated-diagrams/use_case_ssms.png
+- /Users/amaanabbas/p/Society/society-subscription/generated-diagrams/class_diagram_ssms.png
+- /Users/amaanabbas/p/Society/society-subscription/generated-diagrams/er_diagram_ssms.png
+- /Users/amaanabbas/p/Society/society-subscription/generated-diagrams/sequence_diagram_ssms.png

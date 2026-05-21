@@ -3,27 +3,111 @@
 @tailwind utilities;
 
 :root {
-  --page-bg: #f6f3eb;
-  --page-bg-soft: #fcfaf6;
-  --ink: #1f2937;
-  --muted: #6b7280;
-  --border-soft: rgba(148, 163, 184, 0.22);
-  --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.08);
+  --page-bg: #eef4f1;
+  --page-bg-soft: rgba(255, 255, 255, 0.78);
+  --page-gradient:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 24%),
+    linear-gradient(180deg, #f8fcfa 0%, #edf4ff 45%, #eef4f1 100%);
+  --ink: #14213d;
+  --muted: #5f6b7a;
+  --border-soft: rgba(148, 163, 184, 0.24);
+  --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.08);
+  --shadow-strong: 0 28px 80px rgba(15, 23, 42, 0.12);
+  --card-tint: rgba(255, 255, 255, 0.74);
+  --surface-solid: rgba(255, 255, 255, 0.92);
+  --surface-soft: rgba(248, 250, 252, 0.9);
+  --surface-muted: rgba(241, 245, 249, 0.9);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html.dark {
+  --page-bg: #020617;
+  --page-bg-soft: rgba(15, 23, 42, 0.76);
+  --page-gradient:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 26%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 28%),
+    linear-gradient(180deg, #020617 0%, #08111f 44%, #0f172a 100%);
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --border-soft: rgba(148, 163, 184, 0.16);
+  --shadow-soft: 0 24px 50px rgba(2, 6, 23, 0.34);
+  --shadow-strong: 0 32px 90px rgba(2, 6, 23, 0.5);
+  --card-tint: rgba(15, 23, 42, 0.74);
+  --surface-solid: rgba(15, 23, 42, 0.92);
+  --surface-soft: rgba(15, 23, 42, 0.88);
+  --surface-muted: rgba(30, 41, 59, 0.85);
+}
+
 body {
   min-height: 100vh;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 26%),
-    radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 24%),
-    linear-gradient(180deg, var(--page-bg-soft) 0%, var(--page-bg) 100%);
+  background: var(--page-gradient);
+  font-family: var(--font-body), "Avenir Next", "Segoe UI", sans-serif;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.03em;
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.18);
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.dashboard-shell {
+  position: relative;
+}
+
+.dashboard-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 80%);
+  opacity: 0.45;
+}
+
+html.dark .dashboard-shell::before {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  opacity: 0.3;
+}
+
+.glass-panel {
+  background: var(--card-tint);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.theme-surface {
+  background: var(--surface-solid);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.theme-surface-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.theme-muted-block {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
 }

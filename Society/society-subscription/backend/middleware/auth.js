@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const { hasRoleAccess } = require("../services/access");
 
 function auth(req, res, next) {
   const header = req.headers.authorization || "";
@@ -16,7 +17,7 @@ function auth(req, res, next) {
 
 function requireRole(role) {
   return function (req, res, next) {
-    if (!req.user || req.user.role !== role) {
+    if (!req.user || !hasRoleAccess(req.user.role, role)) {
       return res.status(403).json({ error: "Forbidden" });
     }
     next();

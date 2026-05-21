@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiRequest } from "../../../services/api";
+import AuthShell from "../../../components/AuthShell";
 import Button from "../../../components/ui/Button";
 import Input from "../../../components/ui/Input";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
@@ -38,40 +39,33 @@ export default function AdminResetPassword() {
   }
 
   return (
-    <div className="min-h-screen px-6 py-10">
-      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="max-w-xl">
-          <div className="inline-flex rounded-full border border-blue-200/80 bg-white/80 px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-blue-700 shadow-sm">
-            Admin Reset
+    <AuthShell
+      eyebrow="Admin Reset"
+      title="Set a new admin password."
+      description="Opened from your reset link. Enter a new password to regain admin access."
+      accent="admin"
+    >
+      <Card className="border-transparent bg-transparent shadow-none">
+        <CardHeader className="border-slate-200/80 pb-4 dark:border-slate-700/70">
+          <CardTitle className="text-xl">Admin Reset Password</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={onSubmit} className="space-y-3">
+            <Input type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Button className="w-full" variant="primary" type="submit" disabled={!token}>
+              Update Password
+            </Button>
+          </form>
+          {!token ? <p className="mt-3 text-sm text-red-600">Reset token missing or invalid.</p> : null}
+          {message ? <p className="mt-3 text-sm text-emerald-700 dark:text-emerald-300">{message}</p> : null}
+          {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+          <div className="mt-6">
+            <Link className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300" href="/admin/login">
+              Back to admin login
+            </Link>
           </div>
-          <h1 className="mt-6 text-5xl font-bold tracking-tight text-neutral-900">Set a new admin password.</h1>
-          <p className="mt-5 text-lg leading-8 text-neutral-600">
-            Opened from your reset link. Enter a new password to regain admin access.
-          </p>
-        </div>
-
-        <Card className="border-blue-100/90">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-xl">Admin Reset Password</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={onSubmit} className="space-y-3">
-              <Input type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} />
-              <Button className="w-full" variant="primary" type="submit" disabled={!token}>
-                Update Password
-              </Button>
-            </form>
-            {!token ? <p className="mt-3 text-sm text-red-600">Reset token missing or invalid.</p> : null}
-            {message ? <p className="mt-3 text-sm text-emerald-700">{message}</p> : null}
-            {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
-            <div className="mt-6">
-              <Link className="text-sm font-medium text-blue-700 hover:underline" href="/admin/login">
-                Back to admin login
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+        </CardContent>
+      </Card>
+    </AuthShell>
   );
 }

@@ -18,8 +18,9 @@ CREATE TABLE users (
   id SERIAL PRIMARY KEY,
   name VARCHAR(100),
   email VARCHAR(150) UNIQUE NOT NULL,
+  google_id VARCHAR(255) UNIQUE,
   password VARCHAR(255),
-  role VARCHAR(20) NOT NULL CHECK (role IN ('admin','resident')),
+  role VARCHAR(20) NOT NULL CHECK (role IN ('super_admin', 'admin', 'manager', 'accountant', 'resident')),
   phone VARCHAR(20),
   flat_id INTEGER,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -51,6 +52,9 @@ CREATE TABLE subscription_plans (
 );
 CREATE UNIQUE INDEX uq_subscription_plans_flat_type_effective_from
   ON subscription_plans (flat_type, effective_from);
+ALTER TABLE subscription_plans
+  ADD CONSTRAINT subscription_plans_effective_from_month_start
+  CHECK (EXTRACT(DAY FROM effective_from) = 1);
 
 -- Monthly records
 CREATE TABLE monthly_records (
@@ -173,3 +177,69 @@ CREATE TABLE subscription_plan_breakdown_versions (
   created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   UNIQUE (subscription_plan_id, version_no)
 );
+
+CREATE TABLE audit_logs (
+  id SERIAL PRIMARY KEY,
+  actor_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  actor_role VARCHAR(20),
+  action VARCHAR(100) NOT NULL,
+  entity_type VARCHAR(50) NOT NULL,
+  entity_id VARCHAR(100),
+  summary TEXT,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE resident_requests (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE SET NULL,
+  request_type VARCHAR(40) NOT NULL CHECK (request_type IN ('ISSUE', 'PAYMENT_DISPUTE', 'PROFILE_REQUEST', 'GENERAL')),
+  subject VARCHAR(200) NOT NULL,
+  description TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'IN_REVIEW', 'RESOLVED', 'REJECTED')),
+  priority VARCHAR(20) NOT NULL DEFAULT 'NORMAL' CHECK (priority IN ('LOW', 'NORMAL', 'HIGH', 'URGENT')),
+  admin_note TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE recovery_notes (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER NOT NULL REFERENCES flats(id) ON DELETE CASCADE,
+  monthly_record_id INTEGER REFERENCES monthly_records(id) ON DELETE SET NULL,
+  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  note TEXT NOT NULL,
+  recovery_status VARCHAR(20) NOT NULL DEFAULT 'OPEN' CHECK (recovery_status IN ('OPEN', 'FOLLOW_UP', 'PROMISED', 'RESOLVED')),
+  next_follow_up_on DATE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE payment_event_logs (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE SET NULL,
+  payment_id INTEGER REFERENCES payments(id) ON DELETE SET NULL,
+  source VARCHAR(30) NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'INFO',
+  transaction_id VARCHAR(200),
+  amount INTEGER,
+  payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE scheduled_reminders (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE CASCADE,
+  monthly_record_id INTEGER REFERENCES monthly_records(id) ON DELETE CASCADE,
+  channel VARCHAR(20) NOT NULL CHECK (channel IN ('EMAIL', 'WHATSAPP', 'PUSH')),
+  reminder_phase VARCHAR(20) NOT NULL CHECK (reminder_phase IN ('BEFORE_DUE', 'ON_DUE', 'AFTER_DUE')),
+  scheduled_for TIMESTAMP NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SENT', 'FAILED', 'CANCELLED')),
+  message TEXT,
+  last_error TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX uq_scheduled_reminders_unique_phase
+  ON scheduled_reminders (monthly_record_id, channel, reminder_phase);

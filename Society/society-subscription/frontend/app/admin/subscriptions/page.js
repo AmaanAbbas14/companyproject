@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AdminNav from "../../../components/AdminNav";
+import PageIntro from "../../../components/PageIntro";
 import Button from "../../../components/ui/Button";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
@@ -130,14 +131,19 @@ export default function AdminSubscriptions() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       <AdminNav />
-      <h1 className="text-2xl font-semibold">Subscription Plans</h1>
-      <p className="mt-2 text-sm text-neutral-600">
-        Manage flat-type pricing and effective dates without breaking month-based billing history.
-      </p>
+      <PageIntro
+        eyebrow="Pricing Engine"
+        title="Control subscription plans without disturbing billing history."
+        description="Set month-start pricing by flat type, preserve old plan versions, and guide the next valid effective date from the current active record."
+        badge={`${plans.length} plan rows`}
+      />
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>{editingPlanId ? "Edit Plan" : "Add Plan"}</CardTitle>
+      <Card className="mt-6 glass-panel border-white/50 bg-white/80">
+        <CardHeader className="border-white/50">
+          <div>
+            <CardTitle>{editingPlanId ? "Edit Plan" : "Add Plan"}</CardTitle>
+            <p className="mt-1 text-sm text-slate-500">Use month-start effective dates to keep monthly generation accurate.</p>
+          </div>
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -162,22 +168,25 @@ export default function AdminSubscriptions() {
       ) : null}
       {editNotice ? <p className="mt-2 text-sm text-amber-700">{editNotice}</p> : null}
       {selectedPlan ? (
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-slate-600">
           Current active {selectedPlan.flat_type} plan: ₹{selectedPlan.monthly_amount} from {toDateInputString(selectedPlan.effective_from)}.
           {selectedPlan.effective_to ? ` to ${toDateInputString(selectedPlan.effective_to)}.` : ""}
           Next valid start date: <span className="font-medium">{getNextMonthStart(selectedPlan.effective_from)}</span>.
           Leave effective to blank for an open-ended active plan.
         </p>
       ) : (
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-slate-600">
           Pick a flat type and use the first day of the month for effective from. Effective to is optional.
         </p>
       )}
       {error ? <p className="text-red-600 text-sm mt-2">{error}</p> : null}
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>Plan History</CardTitle>
+      <Card className="mt-6 glass-panel border-white/50 bg-white/80">
+        <CardHeader className="border-white/50">
+          <div>
+            <CardTitle>Plan History</CardTitle>
+            <p className="mt-1 text-sm text-slate-500">Every version stays visible so pricing changes remain auditable.</p>
+          </div>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
@@ -202,12 +211,12 @@ export default function AdminSubscriptions() {
                   <Badge variant={p.plan_status === "ACTIVE" ? "success" : "neutral"}>{p.plan_status}</Badge>
                 </TD>
                 <TD>
-                  <button className="text-blue-600" type="button" onClick={() => startEdit(p)}>Edit</button>
+                  <Button size="sm" variant="ghost" type="button" onClick={() => startEdit(p)}>Edit</Button>
                 </TD>
               </TR>
             ))}
             {plans.length === 0 ? (
-              <TR><TD className="text-neutral-500" colSpan={6}>No plans</TD></TR>
+              <TR><TD className="py-10 text-center text-slate-500" colSpan={6}>No plans created yet.</TD></TR>
             ) : null}
             </TBody>
           </Table>

@@ -10,6 +10,23 @@ END $$;
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
+ALTER TABLE users
+ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE;
+
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM information_schema.columns
+    WHERE table_name = 'users' AND column_name = 'role'
+  ) THEN
+    ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+    ALTER TABLE users
+    ADD CONSTRAINT users_role_check
+    CHECK (role IN ('super_admin', 'admin', 'manager', 'accountant', 'resident'));
+  END IF;
+END $$;
+
 CREATE TABLE IF NOT EXISTS societies (
   id SERIAL PRIMARY KEY,
   name VARCHAR(150) NOT NULL,
@@ -37,6 +54,18 @@ BEGIN
     ALTER TABLE flats
     ADD CONSTRAINT flats_flat_type_allowed
     CHECK (flat_type IS NULL OR flat_type IN ('2BHK', '3BHK', '4BHK'));
+  END IF;
+END $$;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'subscription_plans_effective_from_month_start'
+  ) THEN
+    ALTER TABLE subscription_plans
+    ADD CONSTRAINT subscription_plans_effective_from_month_start
+    CHECK (EXTRACT(DAY FROM effective_from) = 1);
   END IF;
 END $$;
 
@@ -285,6 +314,119 @@ CREATE TABLE IF NOT EXISTS subscription_plan_breakdown_versions (
   created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   UNIQUE (subscription_plan_id, version_no)
 );
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id SERIAL PRIMARY KEY,
+  actor_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  actor_role VARCHAR(20),
+  action VARCHAR(100) NOT NULL,
+  entity_type VARCHAR(50) NOT NULL,
+  entity_id VARCHAR(100),
+  summary TEXT,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS resident_requests (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE SET NULL,
+  request_type VARCHAR(40) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  description TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'OPEN',
+  priority VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+  admin_note TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DO $$
+BEGIN
+  ALTER TABLE resident_requests DROP CONSTRAINT IF EXISTS resident_requests_request_type_check;
+  ALTER TABLE resident_requests DROP CONSTRAINT IF EXISTS resident_requests_status_check;
+  ALTER TABLE resident_requests DROP CONSTRAINT IF EXISTS resident_requests_priority_check;
+  ALTER TABLE resident_requests
+    ADD CONSTRAINT resident_requests_request_type_check
+    CHECK (request_type IN ('ISSUE', 'PAYMENT_DISPUTE', 'PROFILE_REQUEST', 'GENERAL'));
+  ALTER TABLE resident_requests
+    ADD CONSTRAINT resident_requests_status_check
+    CHECK (status IN ('OPEN', 'IN_REVIEW', 'RESOLVED', 'REJECTED'));
+  ALTER TABLE resident_requests
+    ADD CONSTRAINT resident_requests_priority_check
+    CHECK (priority IN ('LOW', 'NORMAL', 'HIGH', 'URGENT'));
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE TABLE IF NOT EXISTS recovery_notes (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER NOT NULL REFERENCES flats(id) ON DELETE CASCADE,
+  monthly_record_id INTEGER REFERENCES monthly_records(id) ON DELETE SET NULL,
+  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  note TEXT NOT NULL,
+  recovery_status VARCHAR(20) NOT NULL DEFAULT 'OPEN',
+  next_follow_up_on DATE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DO $$
+BEGIN
+  ALTER TABLE recovery_notes DROP CONSTRAINT IF EXISTS recovery_notes_recovery_status_check;
+  ALTER TABLE recovery_notes
+    ADD CONSTRAINT recovery_notes_recovery_status_check
+    CHECK (recovery_status IN ('OPEN', 'FOLLOW_UP', 'PROMISED', 'RESOLVED'));
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE TABLE IF NOT EXISTS payment_event_logs (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE SET NULL,
+  payment_id INTEGER REFERENCES payments(id) ON DELETE SET NULL,
+  source VARCHAR(30) NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'INFO',
+  transaction_id VARCHAR(200),
+  amount INTEGER,
+  payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS scheduled_reminders (
+  id SERIAL PRIMARY KEY,
+  flat_id INTEGER REFERENCES flats(id) ON DELETE CASCADE,
+  monthly_record_id INTEGER REFERENCES monthly_records(id) ON DELETE CASCADE,
+  channel VARCHAR(20) NOT NULL,
+  reminder_phase VARCHAR(20) NOT NULL,
+  scheduled_for TIMESTAMP NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+  message TEXT,
+  last_error TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DO $$
+BEGIN
+  ALTER TABLE scheduled_reminders DROP CONSTRAINT IF EXISTS scheduled_reminders_channel_check;
+  ALTER TABLE scheduled_reminders DROP CONSTRAINT IF EXISTS scheduled_reminders_reminder_phase_check;
+  ALTER TABLE scheduled_reminders DROP CONSTRAINT IF EXISTS scheduled_reminders_status_check;
+  ALTER TABLE scheduled_reminders
+    ADD CONSTRAINT scheduled_reminders_channel_check
+    CHECK (channel IN ('EMAIL', 'WHATSAPP', 'PUSH'));
+  ALTER TABLE scheduled_reminders
+    ADD CONSTRAINT scheduled_reminders_reminder_phase_check
+    CHECK (reminder_phase IN ('BEFORE_DUE', 'ON_DUE', 'AFTER_DUE'));
+  ALTER TABLE scheduled_reminders
+    ADD CONSTRAINT scheduled_reminders_status_check
+    CHECK (status IN ('PENDING', 'SENT', 'FAILED', 'CANCELLED'));
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_scheduled_reminders_unique_phase
+ON scheduled_reminders (monthly_record_id, channel, reminder_phase);
 
 INSERT INTO flat_society_assignments (flat_id, society_id, starts_on, move_reason)
 SELECT f.id, f.society_id, COALESCE(f.created_at::date, CURRENT_DATE), 'backfill'

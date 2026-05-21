@@ -192,14 +192,11 @@ async function generateMonthlyRecords(req, res) {
         continue;
       }
 
-      // Simplified - fallback to flat.created_at if no history
       const effectiveStart = await getFlatEffectiveStartDate(client, flat.id, flat.created_at);
       if (effectiveStart && new Date(`${effectiveStart}T00:00:00.000Z`) > billingDate) {
         skipped.push({ flat_id: flat.id, flat_number: flat.flat_number, reason: "created_after_billing_period" });
         continue;
       }
-
-      // Flat has owner or resident
       if (!flat.owner_name && !flat.has_resident) {
         skipped.push({ flat_id: flat.id, flat_number: flat.flat_number, reason: "missing_owner_resident" });
         continue;

@@ -26,6 +26,7 @@ adminDatabaseUrl.pathname = "/postgres";
 
 const app = require("../app");
 const pool = require("../config/db");
+const { processDueReminders, syncScheduledReminders } = require("../services/reminders");
 
 let server;
 let baseUrl;
@@ -148,6 +149,23 @@ test("health endpoint responds", async () => {
 test("admin and resident login succeed", async () => {
   assert.ok(adminToken);
   assert.ok(residentToken);
+});
+
+test("resident signup creates a new resident account", async () => {
+  const signup = await jsonRequest(`${baseUrl}/api/user/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "New Resident",
+      email: "newresident@example.com",
+      phone: "9123456789",
+      password: "pass123"
+    })
+  });
+
+  assert.equal(signup.status, 201);
+  assert.equal(signup.body.user.role, "resident");
+  assert.ok(signup.body.token);
 });
 
 test("resident forgot password flow issues reset link and updates password", async () => {
@@ -287,6 +305,36 @@ test("admin can update another user's role but not remove their own admin role",
   assert.equal(selfDemoteRes.status, 409);
 });
 
+test("admin users CSV export and import work", async () => {
+  const exportRes = await fetch(`${baseUrl}/api/admin/users/export`, {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+
+  assert.equal(exportRes.status, 200);
+  const csv = await exportRes.text();
+  assert.ok(csv.includes("name,email,phone,role,flat_number,password,resident_start_date,assignment_reason"));
+
+  const importRes = await jsonRequest(`${baseUrl}/api/admin/users/import`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${adminToken}`
+    },
+    body: JSON.stringify({
+      csv_content: [
+        "name,email,phone,role,flat_number,password,resident_start_date,assignment_reason",
+        "CSV Resident,csvresident@example.com,9876543210,resident,,pass999,2026-03-01,Manual import",
+        "Resident One,res@example.com,9999999998,resident,,,,Updated by CSV"
+      ].join("\n")
+    })
+  });
+
+  assert.equal(importRes.status, 200);
+  assert.equal(importRes.body.created, 1);
+  assert.equal(importRes.body.updated, 1);
+  assert.equal(importRes.body.failed, 0);
+});
+
 test("resident payment order uses resident flat and returns order", async () => {
   const res = await jsonRequest(`${baseUrl}/api/payments/order`, {
     method: "POST",
@@ -329,6 +377,66 @@ test("resident subscription detail returns bill breakdown", async () => {
   assert.equal(res.body.breakdown.length, 1);
   assert.equal(res.body.breakdown[0].amount, 1500);
   assert.equal(res.body.totals.total, 1500);
+});
+
+test("resident can create a self-service request and read account statement", async () => {
+  const requestRes = await jsonRequest(`${baseUrl}/api/user/requests`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${residentToken}`
+    },
+    body: JSON.stringify({
+      request_type: "PAYMENT_DISPUTE",
+      subject: "Need payment check",
+      description: "April receipt mismatch",
+      priority: "HIGH"
+    })
+  });
+
+  assert.equal(requestRes.status, 201);
+  assert.equal(requestRes.body.request_type, "PAYMENT_DISPUTE");
+
+  const statementRes = await jsonRequest(`${baseUrl}/api/user/statement`, {
+    headers: { Authorization: `Bearer ${residentToken}` }
+  });
+
+  assert.equal(statementRes.status, 200);
+  assert.equal(statementRes.body.summary.total_paid, 1500);
+  assert.ok(Array.isArray(statementRes.body.payments));
+});
+
+test("admin can read resident requests and audit trail entries", async () => {
+  const requestsRes = await jsonRequest(`${baseUrl}/api/admin/resident-requests`, {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+
+  assert.equal(requestsRes.status, 200);
+  assert.ok(requestsRes.body.length >= 1);
+
+  const auditRes = await jsonRequest(`${baseUrl}/api/admin/audit-logs?limit=5`, {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+
+  assert.equal(auditRes.status, 200);
+  assert.ok(auditRes.body.some((entry) => entry.action === "resident.request.created"));
+});
+
+test("reminder cron foundation can schedule and process due reminders", async () => {
+  const syncResult = await syncScheduledReminders();
+  assert.ok(syncResult.createdCount > 0);
+
+  await pool.query(
+    "UPDATE scheduled_reminders SET scheduled_for = NOW() - INTERVAL '1 hour' WHERE channel = 'WHATSAPP'"
+  );
+
+  const processResult = await processDueReminders(5);
+  assert.ok(processResult.processedCount >= 1);
+
+  const statusRes = await pool.query(
+    "SELECT COUNT(*) AS count FROM scheduled_reminders WHERE channel = 'WHATSAPP' AND status = 'FAILED'"
+  );
+  assert.ok(Number(statusRes.rows[0].count) >= 1);
 });
 
 test("admin mark paid creates payment record", async () => {

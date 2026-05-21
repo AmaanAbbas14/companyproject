@@ -1,0 +1,17 @@
+task mode: create
+primary deck-profile: product-platform
+secondary profile gates: engineering-platform, appendix-heavy
+required proof objects:
+- system workflow slide
+- architecture/stack slide
+- admin and resident UI proof
+- ER/UML/sequence diagrams
+- conclusion and future scope
+source requirements:
+- SSMS project report
+- SSMS synopsis
+- generated diagrams
+- project screenshots
+known missing inputs:
+- no explicit institution PPT template
+- no official logo package beyond screenshots/report assets

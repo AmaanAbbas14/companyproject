@@ -9,6 +9,11 @@ async function seed() {
   const userHash = bcrypt.hashSync(userPass, 10);
 
   await pool.query("BEGIN");
+  await pool.query("DELETE FROM scheduled_reminders");
+  await pool.query("DELETE FROM payment_event_logs");
+  await pool.query("DELETE FROM recovery_notes");
+  await pool.query("DELETE FROM resident_requests");
+  await pool.query("DELETE FROM audit_logs");
   await pool.query("DELETE FROM notification_recipients");
   await pool.query("DELETE FROM notification_tokens");
   await pool.query("DELETE FROM notifications");
@@ -40,7 +45,7 @@ async function seed() {
   );
 
   await pool.query(
-    "INSERT INTO subscription_plans (flat_type, monthly_amount, effective_from) VALUES ($1,$2,CURRENT_DATE)",
+    "INSERT INTO subscription_plans (flat_type, monthly_amount, effective_from) VALUES ($1,$2,DATE_TRUNC('month', CURRENT_DATE)::date)",
     ["2BHK", 1500]
   );
 

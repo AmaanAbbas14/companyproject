@@ -3,6 +3,7 @@ const paymentQueries = require("../queries/paymentQueries");
 const monthlyQueries = require("../queries/monthlyQueries");
 const subscriptionQueries = require("../queries/subscriptionQueries");
 const { createOrder, verifyPaymentSignature, verifyWebhookSignature } = require("../services/razorpay");
+const { logAudit, logPaymentEvent } = require("../services/audit");
 
 async function getResidentFlatId(userId) {
   const userRes = await pool.query("SELECT flat_id FROM users WHERE id = $1 AND role = 'resident'", [userId]);
@@ -157,6 +158,24 @@ async function manualPayment(req, res) {
 
     const payment = await client.query(paymentQueries.insertPayment, [flat_id, month, year, paymentAmount, payment_mode || "CASH", `MANUAL-${Date.now()}`]);
     await client.query(monthlyQueries.markPaid, [payment_mode || "CASH", record.id]);
+    await logPaymentEvent("manual-payment-recorded", {
+      flatId: Number(flat_id),
+      paymentId: payment.rows[0]?.id || null,
+      source: "ADMIN",
+      status: "SUCCESS",
+      transactionId: payment.rows[0]?.transaction_id || null,
+      amount: paymentAmount,
+      payload: { month: Number(month), year: Number(year), payment_mode: payment_mode || "CASH" },
+      actor: req.user,
+      client
+    });
+    await logAudit("payment.manual.recorded", "payment", {
+      actor: req.user,
+      entityId: payment.rows[0]?.id,
+      summary: `Recorded manual payment for flat ${flat_id}`,
+      metadata: { flat_id: Number(flat_id), month: Number(month), year: Number(year), amount: paymentAmount },
+      client
+    });
     await client.query("COMMIT");
 
     res.status(201).json(payment.rows[0]);
@@ -190,6 +209,15 @@ async function createRazorpayOrder(req, res) {
     amount,
     receipt: `${flatId}-${month}-${year}`,
     notes: { flat_id: flatId, month, year }
+  });
+  await logPaymentEvent("razorpay-order-created", {
+    flatId,
+    source: "RAZORPAY",
+    status: "CREATED",
+    transactionId: order.id,
+    amount,
+    payload: { month: Number(month), year: Number(year), resident_user_id: req.user.id },
+    actor: req.user
   });
   res.json({ order });
 }
@@ -234,6 +262,24 @@ async function verifyRazorpayPayment(req, res) {
       razorpay_payment_id
     ]);
     await client.query(monthlyQueries.markPaid, ["ONLINE", validation.record.id]);
+    await logPaymentEvent("resident-payment-verified", {
+      flatId,
+      paymentId: payment.rows[0]?.id || null,
+      source: "RAZORPAY",
+      status: "SUCCESS",
+      transactionId: razorpay_payment_id,
+      amount: Number(validation.record.amount),
+      payload: { order_id: razorpay_order_id, month: Number(month), year: Number(year) },
+      actor: req.user,
+      client
+    });
+    await logAudit("payment.online.verified", "payment", {
+      actor: req.user,
+      entityId: payment.rows[0]?.id,
+      summary: `Verified resident payment ${razorpay_payment_id}`,
+      metadata: { flat_id: flatId, month: Number(month), year: Number(year), order_id: razorpay_order_id },
+      client
+    });
     await client.query("COMMIT");
 
     res.json(payment.rows[0]);
@@ -249,16 +295,28 @@ async function verifyRazorpayPayment(req, res) {
   }
 }
 
-// Razorpay webhook for async updates
 async function razorpayWebhook(req, res) {
   const signature = req.headers["x-razorpay-signature"];
   const rawBody = req.rawBody;
 
   if (!verifyWebhookSignature(rawBody, signature)) {
+    await logPaymentEvent("razorpay-webhook-rejected", {
+      source: "WEBHOOK",
+      status: "FAILED",
+      transactionId: null,
+      payload: { headers: req.headers, body: req.body }
+    });
     return res.status(400).json({ error: "Invalid webhook signature" });
   }
 
   const event = req.body.event;
+  await logPaymentEvent("razorpay-webhook-received", {
+    source: "WEBHOOK",
+    status: "RECEIVED",
+    transactionId: req.body?.payload?.payment?.entity?.id || null,
+    amount: req.body?.payload?.payment?.entity?.amount ? req.body.payload.payment.entity.amount / 100 : null,
+    payload: { event, body: req.body }
+  });
   if (event === "payment.captured") {
     const paymentEntity = req.body.payload.payment.entity;
     const txnId = paymentEntity.id;
@@ -277,8 +335,18 @@ async function razorpayWebhook(req, res) {
           await client.query("BEGIN");
           const validation = await lockBillAndValidatePayment(client, flat_id, month, year);
           if (!validation.error) {
-            await client.query(paymentQueries.insertPayment, [flat_id, month, year, amount, "ONLINE", txnId]);
+            const inserted = await client.query(paymentQueries.insertPayment, [flat_id, month, year, amount, "ONLINE", txnId]);
             await client.query(monthlyQueries.markPaid, ["ONLINE", validation.record.id]);
+            await logPaymentEvent("razorpay-webhook-captured", {
+              flatId: Number(flat_id),
+              paymentId: inserted.rows[0]?.id || null,
+              source: "WEBHOOK",
+              status: "SUCCESS",
+              transactionId: txnId,
+              amount,
+              payload: { month: Number(month), year: Number(year), event },
+              client
+            });
           }
           await client.query("COMMIT");
         } catch (err) {

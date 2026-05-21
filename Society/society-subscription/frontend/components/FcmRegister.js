@@ -82,8 +82,8 @@ export default function FcmRegister() {
           {status ? <p className="text-sm text-neutral-700">{status}</p> : null}
 
           {savedToken ? (
-            <p className="break-all text-xs text-emerald-700">
-              Token saved: {savedToken.slice(0, 24)}...
+            <p className="text-xs text-emerald-700">
+              Notification setup is active on this browser.
             </p>
           ) : null}
 

@@ -1,0 +1,631 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/g7j5sg",
+    "id": "g7j5sg",
+    "slide": 1,
+    "layoutId": "7e74e689-2093-4152-86a1-9201dec9e905",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+    "masterLayoutName": "Master",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Aptos",
+      "Aptos Display"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7e74e689-2093-4152-86a1-9201dec9e905",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d8v6psfi",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF5FA",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hcrmhk3",
+      "id": "2",
+      "bbox": [
+        0,
+        0,
+        1280,
+        56
+      ],
+      "geometry": "rect",
+      "fillColor": "#0B1020",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z25kb6xk",
+      "id": "3",
+      "bbox": [
+        36,
+        14,
+        500,
+        26
+      ],
+      "geometry": "rect",
+      "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "textPreview": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#C7D2FE",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ovahoza1",
+      "id": "4",
+      "bbox": [
+        36,
+        82,
+        840,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Billing, collections, and resident visibility in one society platform.",
+      "textPreview": "Billing, collections, and resident visibility in one society platform.",
+      "resolvedFontSize": 30,
+      "resolvedTextStyle": {
+        "fontSize": 30,
+        "typeface": "Aptos Display",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Billing, collections, and resident visibility in one society"
+          },
+          {
+            "index": 2,
+            "text": "platform."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Billing, collections, and resident visibility in one society platform.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Billing, collections, and resident visibility in one society platform.",
+              "fontSize": 30,
+              "typeface": "Aptos Display",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dg7adsji",
+      "id": "5",
+      "bbox": [
+        36,
+        148,
+        150,
+        4
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6tovahoz",
+      "id": "6",
+      "bbox": [
+        1010,
+        18,
+        230,
+        22
+      ],
+      "geometry": "rect",
+      "text": "MCA Major Project Presentation",
+      "textPreview": "MCA Major Project Presentation",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MCA Major Project Presentation"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MCA Major Project Presentation",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MCA Major Project Presentation",
+              "fontSize": 14,
+              "typeface": "Aptos",
+              "color": "#CBD5E1"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vahoza1g",
+      "id": "7",
+      "bbox": [
+        1010,
+        682,
+        230,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Syed Amaan Abbas",
+      "textPreview": "Syed Amaan Abbas",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Syed Amaan Abbas"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Syed Amaan Abbas",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Syed Amaan Abbas",
+              "fontSize": 12,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/o7qpg3ex",
+      "id": "8",
+      "bbox": [
+        36,
+        184,
+        560,
+        60
+      ],
+      "geometry": "rect",
+      "text": "A full-stack system for flats, subscriptions, monthly records, payments, reports, and notifications.",
+      "textPreview": "A full-stack system for flats, subscriptions, monthly records, payments, reports, and notifications.",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "A full-stack system for flats, subscriptions, monthly"
+          },
+          {
+            "index": 2,
+            "text": "records, payments, reports, and notifications."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "A full-stack system for flats, subscriptions, monthly records, payments, reports, and notifications.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "A full-stack system for flats, subscriptions, monthly records, payments, reports, and notifications.",
+              "fontSize": 22,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dsji5sne",
+      "id": "9",
+      "bbox": [
+        36,
+        278,
+        330,
+        138
+      ],
+      "geometry": "rect",
+      "fillColor": "#0B1020",
+      "lineColor": "#23324E",
+      "lineWidth": 1
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pwb2hwfy",
+      "id": "10",
+      "bbox": [
+        58,
+        298,
+        240,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Project Stack",
+      "textPreview": "Project Stack",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Project Stack"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Project Stack",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Project Stack",
+              "fontSize": 22,
+              "typeface": "Aptos",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0bi9s36h",
+      "id": "11",
+      "bbox": [
+        58,
+        336,
+        270,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Next.js 14 • Express.js • PostgreSQL\nJWT Auth • Razorpay • Firebase FCM",
+      "textPreview": "Next.js 14 • Express.js • PostgreSQL | JWT Auth • Razorpay • Firebase FCM",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Next.js 14 • Express.js •"
+          },
+          {
+            "index": 2,
+            "text": "PostgreSQL"
+          },
+          {
+            "index": 3,
+            "text": "JWT Auth • Razorpay • Firebase"
+          },
+          {
+            "index": 4,
+            "text": "FCM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Next.js 14 • Express.js • PostgreSQL",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Next.js 14 • Express.js • PostgreSQL",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#CBD5E1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "JWT Auth • Razorpay • Firebase FCM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "JWT Auth • Razorpay • Firebase FCM",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#CBD5E1"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/wra5gbq1",
+      "id": "12",
+      "bbox": [
+        640,
+        110,
+        590,
+        530
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "e1ed1e39-7b60-497c-a385-c36f4f893419",
+        "contentType": "image/png",
+        "byteLength": 1491509
+      }
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i5sneloj",
+      "id": "13",
+      "bbox": [
+        36,
+        610,
+        420,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Guide: Dr. Siddhartha Sankar Biswas",
+      "textPreview": "Guide: Dr. Siddhartha Sankar Biswas",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Guide: Dr. Siddhartha Sankar Biswas"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Guide: Dr. Siddhartha Sankar Biswas",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Guide: Dr. Siddhartha Sankar Biswas",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4r65wju",
+      "id": "14",
+      "bbox": [
+        36,
+        638,
+        520,
+        24
+      ],
+      "geometry": "rect",
+      "text": "Department of Computer Science & Engineering, Jamia Hamdard",
+      "textPreview": "Department of Computer Science & Engineering, Jamia Hamdard",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "fontSize": 16,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Department of Computer Science & Engineering, Jamia Hamdard"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Department of Computer Science & Engineering, Jamia Hamdard",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Department of Computer Science & Engineering, Jamia Hamdard",
+              "fontSize": 16,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,1160 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/zbn3ox",
+    "id": "zbn3ox",
+    "slide": 2,
+    "layoutId": "7e74e689-2093-4152-86a1-9201dec9e905",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+    "masterLayoutName": "Master",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Aptos",
+      "Aptos Display"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7e74e689-2093-4152-86a1-9201dec9e905",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "e3c048e3-710d-456c-a8c9-7ed8662476bf",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ahoza1gv",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF5FA",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l87ed8ba",
+      "id": "2",
+      "bbox": [
+        0,
+        0,
+        1280,
+        56
+      ],
+      "geometry": "rect",
+      "fillColor": "#0B1020",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sneloj2t",
+      "id": "3",
+      "bbox": [
+        36,
+        14,
+        500,
+        26
+      ],
+      "geometry": "rect",
+      "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "textPreview": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SOCIETY SUBSCRIPTION MANAGEMENT SYSTEM",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#C7D2FE",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3ex0nuxc",
+      "id": "4",
+      "bbox": [
+        36,
+        82,
+        840,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Problem statement and project objectives",
+      "textPreview": "Problem statement and project objectives",
+      "resolvedFontSize": 30,
+      "resolvedTextStyle": {
+        "fontSize": 30,
+        "typeface": "Aptos Display",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Problem statement and project objectives"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Problem statement and project objectives",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Problem statement and project objectives",
+              "fontSize": 30,
+              "typeface": "Aptos Display",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/at47y1kr",
+      "id": "5",
+      "bbox": [
+        36,
+        148,
+        150,
+        4
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lkjm1cfa",
+      "id": "6",
+      "bbox": [
+        1010,
+        18,
+        230,
+        22
+      ],
+      "geometry": "rect",
+      "text": "MCA Major Project Presentation",
+      "textPreview": "MCA Major Project Presentation",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MCA Major Project Presentation"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MCA Major Project Presentation",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MCA Major Project Presentation",
+              "fontSize": 14,
+              "typeface": "Aptos",
+              "color": "#CBD5E1"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/szqtcj6t",
+      "id": "7",
+      "bbox": [
+        1010,
+        682,
+        230,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Syed Amaan Abbas",
+      "textPreview": "Syed Amaan Abbas",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Aptos",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Syed Amaan Abbas"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Syed Amaan Abbas",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Syed Amaan Abbas",
+              "fontSize": 12,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3itgfmlk",
+      "id": "8",
+      "bbox": [
+        36,
+        180,
+        570,
+        420
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D7E0EA",
+      "lineWidth": 1
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ex0nuxc3",
+      "id": "9",
+      "bbox": [
+        54,
+        196,
+        534,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Problems in manual society management",
+      "textPreview": "Problems in manual society management",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Problems in manual society management"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Problems in manual society management",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Problems in manual society management",
+              "fontSize": 22,
+              "typeface": "Aptos",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wfyxobm5",
+      "id": "10",
+      "bbox": [
+        54,
+        232,
+        534,
+        352
+      ],
+      "geometry": "rect",
+      "text": "Most apartment societies still depend on ledgers, spreadsheets, and scattered chats. That makes billing follow-up slow, payment visibility weak, and record consistency hard to maintain.",
+      "textPreview": "Most apartment societies still depend on ledgers, spreadsheets, and scattered chats. That makes billing follow-up slow, payment visibilit...",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "fontSize": 17,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Most apartment societies still depend on ledgers, spreadsheets, and"
+          },
+          {
+            "index": 2,
+            "text": "scattered chats. That makes billing follow-up slow, payment visibility"
+          },
+          {
+            "index": 3,
+            "text": "weak, and record consistency hard to maintain."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Most apartment societies still depend on ledgers, spreadsheets, and scattered chats. That makes billing follow-up slow, payment visibility weak, and record consistency hard to maintain.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Most apartment societies still depend on ledgers, spreadsheets, and scattered chats. That makes billing follow-up slow, payment visibility weak, and record consistency hard to maintain.",
+              "fontSize": 17,
+              "typeface": "Aptos",
+              "color": "#64748B"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l0rqd4vm",
+      "id": "11",
+      "bbox": [
+        66,
+        302,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ed8bat47",
+      "id": "12",
+      "bbox": [
+        90,
+        294,
+        500,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Fragmented monthly dues and resident records",
+      "textPreview": "Fragmented monthly dues and resident records",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Fragmented monthly dues and resident records"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Fragmented monthly dues and resident records",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Fragmented monthly dues and resident records",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7u54zido",
+      "id": "13",
+      "bbox": [
+        66,
+        354,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wra5gbq1",
+      "id": "14",
+      "bbox": [
+        90,
+        346,
+        500,
+        52
+      ],
+      "geometry": "rect",
+      "text": "No single dashboard for collections and pending bills",
+      "textPreview": "No single dashboard for collections and pending bills",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "No single dashboard for collections and pending bills"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "No single dashboard for collections and pending bills",
+          "runs": [
+            {
+              "index": 1,
+              "text": "No single dashboard for collections and pending bills",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lc7u54zi",
+      "id": "15",
+      "bbox": [
+        66,
+        406,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/eloj2t83",
+      "id": "16",
+      "bbox": [
+        90,
+        398,
+        500,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Manual reconciliation of online and offline payments",
+      "textPreview": "Manual reconciliation of online and offline payments",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Manual reconciliation of online and offline payments"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Manual reconciliation of online and offline payments",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Manual reconciliation of online and offline payments",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/36hcrmhk",
+      "id": "17",
+      "bbox": [
+        66,
+        458,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wval87ed",
+      "id": "18",
+      "bbox": [
+        90,
+        450,
+        500,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Weak transparency for residents checking their dues",
+      "textPreview": "Weak transparency for residents checking their dues",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Weak transparency for residents checking their dues"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Weak transparency for residents checking their dues",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Weak transparency for residents checking their dues",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pg3ex0nu",
+      "id": "19",
+      "bbox": [
+        66,
+        510,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9knih4by",
+      "id": "20",
+      "bbox": [
+        90,
+        502,
+        500,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Difficult communication for reminders and notices",
+      "textPreview": "Difficult communication for reminders and notices",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Difficult communication for reminders and notices"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Difficult communication for reminders and notices",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Difficult communication for reminders and notices",
+              "fontSize": 18,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kzupwb2h",
+      "id": "21",
+      "bbox": [
+        640,
+        180,
+        604,
+        420
+      ],
+      "geometry": "rect",
+      "fillColor": "#F8FAFC",
+      "lineColor": "#D7E0EA",
+      "lineWidth": 1
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/re1w7mp0",
+      "id": "22",
+      "bbox": [
+        658,
+        196,
+        568,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Objectives of SSMS",
+      "textPreview": "Objectives of SSMS",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Objectives of SSMS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Objectives of SSMS",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Objectives of SSMS",
+              "fontSize": 22,
+              "typeface": "Aptos",
+              "color": "#0F172A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2t83itgf",
+      "id": "23",
+      "bbox": [
+        670,
+        256,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9w3m94fu",
+      "id": "24",
+      "bbox": [
+        694,
+        248,
+        520,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Centralize society, flat, resident, and billing data",
+      "textPreview": "Centralize society, flat, resident, and billing data",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Centralize society, flat, resident, and billing data"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Centralize society, flat, resident, and billing data",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Centralize society, flat, resident, and billing data",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kb6xkf6d",
+      "id": "25",
+      "bbox": [
+        670,
+        312,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rqd4vmtw",
+      "id": "26",
+      "bbox": [
+        694,
+        304,
+        520,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Generate monthly records and track payment status",
+      "textPreview": "Generate monthly records and track payment status",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Generate monthly records and track payment status"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Generate monthly records and track payment status",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Generate monthly records and track payment status",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/25kb6xkf",
+      "id": "27",
+      "bbox": [
+        670,
+        368,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/94fu18jq",
+      "id": "28",
+      "bbox": [
+        694,
+        360,
+        520,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Support Razorpay-based online payments and manual entries",
+      "textPreview": "Support Razorpay-based online payments and manual entries",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Support Razorpay-based online payments and manual"
+          },
+          {
+            "index": 2,
+            "text": "entries"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Support Razorpay-based online payments and manual entries",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Support Razorpay-based online payments and manual entries",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kjm1cfa9",
+      "id": "29",
+      "bbox": [
+        670,
+        424,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/udg7adsj",
+      "id": "30",
+      "bbox": [
+        694,
+        416,
+        520,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Provide separate admin and resident portals",
+      "textPreview": "Provide separate admin and resident portals",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Provide separate admin and resident portals"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Provide separate admin and resident portals",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Provide separate admin and resident portals",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nyd0z610",
+      "id": "31",
+      "bbox": [
+        670,
+        480,
+        12,
+        12
+      ],
+      "geometry": "rect",
+      "fillColor": "#4B61FF",
+      "lineWidth": 0
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cj6tovah",
+      "id": "32",
+      "bbox": [
+        694,
+        472,
+        520,
+        56
+      ],
+      "geometry": "rect",
+      "text": "Enable reports, analytics, and resident notifications",
+      "textPreview": "Enable reports, analytics, and resident notifications",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Enable reports, analytics, and resident notifications"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Enable reports, analytics, and resident notifications",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Enable reports, analytics, and resident notifications",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#0F172A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

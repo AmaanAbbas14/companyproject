@@ -11,6 +11,7 @@ const {
 } = require("../services/history");
 const monthlyQueries = require("../queries/monthlyQueries");
 const subscriptionQueries = require("../queries/subscriptionQueries");
+const { compareValues, paginateItems, parseListingParams } = require("../services/listing");
 
 async function ensureCurrentMonthPendingBill(flatId, flatType, effectiveStartDate = null) {
   const now = new Date();
@@ -123,7 +124,44 @@ async function findActiveFlatByNumber(client, flatNumber, excludeId = null) {
 
 async function listFlats(req, res) {
   const result = await pool.query(flatQueries.selectFlats);
-  res.json(result.rows);
+  const { paginated, page, pageSize, q, sortBy, sortDir } = parseListingParams(req.query);
+
+  if (!paginated) {
+    return res.json(result.rows);
+  }
+
+  const occupancy = String(req.query.occupancy || "all").toLowerCase();
+  const allowedSorts = new Set(["flat_number", "owner_name", "flat_type", "user_name", "email"]);
+  const activeSort = allowedSorts.has(sortBy) ? sortBy : "flat_number";
+  const normalizedQuery = q.toLowerCase();
+
+  const filtered = result.rows
+    .filter((row) => {
+      const matchesQuery = !normalizedQuery || [
+        row.flat_number,
+        row.owner_name,
+        row.user_name,
+        row.email,
+        row.user_email,
+        row.flat_type
+      ].some((value) => String(value || "").toLowerCase().includes(normalizedQuery));
+
+      const hasResident = Boolean(row.user_id || row.user_name);
+      const matchesOccupancy = occupancy === "assigned"
+        ? hasResident
+        : occupancy === "vacant"
+          ? !hasResident
+          : true;
+
+      return matchesQuery && matchesOccupancy;
+    })
+    .sort((left, right) => compareValues(left[activeSort], right[activeSort], sortDir));
+
+  const payload = paginateItems(filtered, page, pageSize);
+  return res.json({
+    items: payload.items,
+    pagination: payload.pagination
+  });
 }
 
 async function createFlat(req, res) {

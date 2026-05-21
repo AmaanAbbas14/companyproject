@@ -1,0 +1,14 @@
+{
+  "BEFORE_DUE": {
+    "title": "Upcoming due for {{flat_number}}",
+    "message": "Your society bill of {{amount}} for {{month_label}} is due soon. Please pay before the due date to avoid follow-up reminders."
+  },
+  "ON_DUE": {
+    "title": "Due today for {{flat_number}}",
+    "message": "Your society bill of {{amount}} for {{month_label}} is due today. Please complete payment to keep your account current."
+  },
+  "AFTER_DUE": {
+    "title": "Overdue reminder for {{flat_number}}",
+    "message": "Your society bill of {{amount}} for {{month_label}} is still pending. Please clear the dues or contact admin if you need help."
+  }
+}

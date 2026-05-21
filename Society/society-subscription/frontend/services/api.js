@@ -1,6 +1,10 @@
 import { getAuthToken } from "./cookies";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+export const API_BASE = "";
+
+export function buildApiUrl(path) {
+  return `${API_BASE}${path}`;
+}
 
 async function readResponse(res) {
   const contentType = res.headers.get("content-type") || "";
@@ -11,7 +15,7 @@ async function readResponse(res) {
 }
 
 export async function apiRequest(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(buildApiUrl(path), {
     cache: "no-store",
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options
@@ -34,7 +38,7 @@ export async function apiRequestAuth(path, options = {}) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {})
   };
-  const res = await fetch(`${BASE}${path}`, { ...options, headers, cache: "no-store" });
+  const res = await fetch(buildApiUrl(path), { ...options, headers, cache: "no-store" });
   if (!res.ok) {
     const payload = await readResponse(res);
     const message = typeof payload === "string" ? payload : payload?.error || "Request failed";
